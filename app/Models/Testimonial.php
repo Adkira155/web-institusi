@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
     'name',
@@ -41,6 +42,12 @@ class Testimonial extends Model
             return $this->photo;
         }
 
-        return asset($this->photo);
+        // Legacy: jika path dimulai dengan images/ atau storage/
+        if (str_starts_with($this->photo, 'images/') || str_starts_with($this->photo, 'storage/')) {
+            return asset($this->photo);
+        }
+
+        // Path dari Storage disk
+        return Storage::disk('public')->url($this->photo);
     }
 }

@@ -2,8 +2,11 @@
 
 use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
+use App\Http\Controllers\Admin\HeroSlideController as AdminHeroSlideController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Admin\PlaceholderController as AdminPlaceholderController;
+use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -48,13 +51,49 @@ Route::prefix('admin')
             ->except(['show'])
             ->parameters(['pengumuman' => 'announcement']);
 
+        // Hero Slider
+        Route::middleware('can:hero.lihat')->group(function () {
+            Route::resource('hero', AdminHeroSlideController::class)
+                ->except(['show'])
+                ->parameters(['hero' => 'hero']);
+            Route::patch('hero/{hero}/toggle-active', [AdminHeroSlideController::class, 'toggleActive'])
+                ->middleware('can:hero.ubah')
+                ->name('hero.toggle-active');
+            Route::patch('hero/{hero}/update-order', [AdminHeroSlideController::class, 'updateOrder'])
+                ->middleware('can:hero.ubah')
+                ->name('hero.update-order');
+        });
+
+        // Fasilitas
+        Route::middleware('can:fasilitas.lihat')->group(function () {
+            Route::resource('fasilitas', AdminFacilityController::class)
+                ->except(['show'])
+                ->parameters(['fasilitas' => 'fasilita']);
+            Route::patch('fasilitas/{fasilita}/toggle-active', [AdminFacilityController::class, 'toggleActive'])
+                ->middleware('can:fasilitas.ubah')
+                ->name('fasilitas.toggle-active');
+            Route::patch('fasilitas/{fasilita}/update-order', [AdminFacilityController::class, 'updateOrder'])
+                ->middleware('can:fasilitas.ubah')
+                ->name('fasilitas.update-order');
+        });
+
+        // Testimoni
+        Route::middleware('can:testimoni.lihat')->group(function () {
+            Route::resource('testimoni', AdminTestimonialController::class)
+                ->except(['show'])
+                ->parameters(['testimoni' => 'testimoni']);
+            Route::patch('testimoni/{testimoni}/toggle-active', [AdminTestimonialController::class, 'toggleActive'])
+                ->middleware('can:testimoni.ubah')
+                ->name('testimoni.toggle-active');
+            Route::patch('testimoni/{testimoni}/update-order', [AdminTestimonialController::class, 'updateOrder'])
+                ->middleware('can:testimoni.ubah')
+                ->name('testimoni.update-order');
+        });
+
         $modules = [
-            'hero' => 'Hero',
             'sambutan' => 'Sambutan',
             'visimisi' => 'Visi & Misi',
             'prodi' => 'Program Studi',
-            'fasilitas' => 'Fasilitas',
-            'testimoni' => 'Testimoni',
             'tautansistem' => 'Tautan Sistem',
             'role' => 'Role',
             'pengaturan' => 'Pengaturan',

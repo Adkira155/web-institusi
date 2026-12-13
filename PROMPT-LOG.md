@@ -194,46 +194,70 @@
 
 ## 13. D1. CRUD Berita dan Pengumuman
 
-**Model:**
+**Model:** DeepSeek Flash Free (melalui 9Router)
 
-**Prompt (ringkas):**
+**Prompt (ringkas):** Mengerjakan hanya tahap D1: membuat CRUD admin untuk modul Berita dan Pengumuman memakai layout admin dan permission dari tahap C (resource controller di namespace Admin, FormRequest, tabel dengan pencarian, filter status, paginasi, konfirmasi hapus). Berita mendukung unggah gambar sampul (maks 2 MB, jpg/png/webp), slug unik otomatis, status draft/published; role `editor` hanya melihat/mengubah berita miliknya dan statusnya selalu draft. Pengumuman mendukung lampiran opsional (pdf/doc/docx, maks 5 MB) dan tanggal berakhir opsional, serta penghapusan berkas lama dari storage saat data dihapus.
 
-**Hasil:**
+**Hasil:** [ISI: tulis hasil pengujianmu untuk tambah, ubah, unggah gambar/lampiran, hapus, dan pembatasan akses role editor vs admin_konten vs super_admin.]
 
-**Kendala dan solusi:**
-
----
-
-## 14. D2. CRUD modul lainnya
-
-**Model:**
-
-**Prompt (ringkas):**
-
-**Hasil:**
-
-**Kendala dan solusi:**
+**Kendala dan solusi:** [ISI: misalnya riwayat commit awal sempat tercampur di folder induk `D:\latihan` dan ada commit bernama "D2" yang ternyata bagian Pengumuman dari D1; diselesaikan dengan `git subtree split` agar repo `web-institusi` berdiri sendiri dan bersih.]
 
 ---
 
-## 15. E. Pengujian dan perapian
+## 14. D2a. CRUD Hero Slider, Fasilitas, dan Testimoni
 
-**Model:**
+**Model:** [ISI: misalnya Kiro Sonnet 4.5 / Opus 4.5 melalui 9Router]
 
-**Prompt (ringkas):**
+**Prompt (ringkas):** [ISI]
 
-**Hasil:**
+**Hasil:** [ISI]
 
-**Kendala dan solusi:**
+**Kendala dan solusi:** [ISI]
 
 ---
 
-## 16. Modul tambahan mandiri
+## 15. D2b. CRUD Program Studi, Tautan Sistem, dan Visi-Misi
 
-**Model:**
+**Model:** [ISI]
 
-**Prompt (ringkas):**
+**Prompt (ringkas):** [ISI]
 
-**Hasil:**
+**Hasil:** [ISI]
 
-**Kendala dan solusi:**
+**Kendala dan solusi:** [ISI]
+
+---
+
+## 16. D2c. Sambutan Pimpinan dan Pengaturan Situs
+
+**Model:** [ISI]
+
+**Prompt (ringkas):** [ISI]
+
+**Hasil:** [ISI]
+
+**Kendala dan solusi:** [ISI]
+
+---
+
+## 17. E. Pengujian dan perapian
+
+**Model:** [ISI]
+
+**Prompt (ringkas):** [ISI]
+
+**Hasil:** [ISI]
+
+**Kendala dan solusi:** [ISI]
+
+---
+
+## 18. Modul tambahan mandiri
+
+**Model:** [ISI]
+
+**Prompt (ringkas):** [ISI]
+
+**Hasil:** [ISI]
+
+**Kendala dan solusi:** [ISI]

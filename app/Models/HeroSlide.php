@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
     'title',
@@ -42,10 +43,12 @@ class HeroSlide extends Model
             return $this->image;
         }
 
-        if (! file_exists(public_path($this->image))) {
-            return asset('images/placeholder/hero-1.svg');
+        // Legacy: jika path dimulai dengan images/ atau storage/
+        if (str_starts_with($this->image, 'images/') || str_starts_with($this->image, 'storage/')) {
+            return asset($this->image);
         }
 
-        return asset($this->image);
+        // Path dari Storage disk
+        return Storage::disk('public')->url($this->image);
     }
 }
