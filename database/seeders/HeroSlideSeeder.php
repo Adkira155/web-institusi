@@ -16,7 +16,7 @@ class HeroSlideSeeder extends Seeder
             [
                 'title' => 'Selamat Datang di Institut Karya Bangsa',
                 'subtitle' => 'Kampus modern yang membentuk profesional unggul melalui pembelajaran berbasis praktik dan teknologi.',
-                'image' => 'images/placeholder/hero-1.svg',
+                'image' => 'images/hero/hero-1.jpg',
                 'button_text' => 'Daftar PMB',
                 'button_link' => '/pmb',
                 'sort_order' => 1,
@@ -25,7 +25,7 @@ class HeroSlideSeeder extends Seeder
             [
                 'title' => 'Penerimaan Mahasiswa Baru 2026/2027',
                 'subtitle' => 'Bergabunglah bersama ribuan mahasiswa yang siap tumbuh menjadi pemimpin masa depan bangsa.',
-                'image' => 'images/placeholder/hero-2.svg',
+                'image' => 'images/hero/hero-2.jpg',
                 'button_text' => 'Informasi Pendaftaran',
                 'button_link' => '/pmb',
                 'sort_order' => 2,
@@ -34,7 +34,7 @@ class HeroSlideSeeder extends Seeder
             [
                 'title' => 'Beasiswa Prestasi untuk Generasi Berprestasi',
                 'subtitle' => 'Raih kesempatan memperoleh beasiswa penuh bagi calon mahasiswa dengan prestasi akademik dan non-akademik.',
-                'image' => 'images/placeholder/hero-3.svg',
+                'image' => 'images/hero/hero-3.jpg',
                 'button_text' => 'Lihat Beasiswa',
                 'button_link' => '/beasiswa',
                 'sort_order' => 3,

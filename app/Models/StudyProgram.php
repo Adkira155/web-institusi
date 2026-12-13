@@ -30,4 +30,20 @@ class StudyProgram extends Model
             'is_active' => 'boolean',
         ];
     }
+
+    /**
+     * URL gambar program studi dengan cadangan placeholder.
+     */
+    public function imageUrl(): string
+    {
+        if (blank($this->image)) {
+            return asset('images/placeholder/program.svg');
+        }
+
+        if (str_starts_with($this->image, 'http://') || str_starts_with($this->image, 'https://')) {
+            return $this->image;
+        }
+
+        return asset($this->image);
+    }
 }

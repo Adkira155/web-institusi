@@ -13,7 +13,7 @@
 | 3   | 0. Login Breeze                       | DeepSeek Flash Free | Selesai |
 | 4   | A2. Database dan seeder               | DeepSeek Flash Free | Selesai |
 | 5   | B1. Layout, navbar, footer, hero      |                     | Selesai |
-| 6   | B2. Seksi beranda                     |                     | Belum   |
+| 6   | B2. Seksi beranda                     |                     | Selesai |
 | 7   | B3. Halaman berita, pengumuman, prodi |                     | Belum   |
 | 8   | C. RBAC                               |                     | Belum   |
 | 9   | D1. CRUD Berita dan Pengumuman        |                     | Belum   |

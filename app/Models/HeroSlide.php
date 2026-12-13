@@ -42,6 +42,10 @@ class HeroSlide extends Model
             return $this->image;
         }
 
+        if (! file_exists(public_path($this->image))) {
+            return asset('images/placeholder/hero-1.svg');
+        }
+
         return asset($this->image);
     }
 }

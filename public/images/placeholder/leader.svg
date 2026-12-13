@@ -6,8 +6,8 @@
     </linearGradient>
   </defs>
   <rect width="600" height="700" fill="url(#leaderBg)"/>
-  <circle cx="300" cy="250" r="130" fill="#F5D98B" opacity="0.22"/>
-  <circle cx="300" cy="220" r="86" fill="#FFFFFF" opacity="0.9"/>
-  <path d="M150 640 C150 500 210 430 300 430 C390 430 450 500 450 640 Z" fill="#FFFFFF" opacity="0.9"/>
-  <text x="300" y="680" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" letter-spacing="4" fill="#F5D98B">FOTO PIMPINAN</text>
+  <circle cx="300" cy="240" r="150" fill="#F5D98B" opacity="0.18"/>
+  <circle cx="300" cy="230" r="86" fill="#FFFFFF" opacity="0.92"/>
+  <path d="M150 640C150 500 210 430 300 430C390 430 450 500 450 640Z" fill="#FFFFFF" opacity="0.92"/>
+  <circle cx="470" cy="120" r="54" fill="#FFFFFF" opacity="0.06"/>
 </svg>

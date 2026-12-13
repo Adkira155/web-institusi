@@ -1,18 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sampul berita tiga">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ilustrasi berita kegiatan kampus">
   <defs>
     <linearGradient id="news3" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5A2A6E"/>
-      <stop offset="1" stop-color="#2C1238"/>
+      <stop offset="0" stop-color="#2456A0"/>
+      <stop offset="1" stop-color="#12305C"/>
     </linearGradient>
   </defs>
   <rect width="800" height="500" fill="url(#news3)"/>
-  <circle cx="640" cy="380" r="200" fill="#F5D98B" opacity="0.1"/>
-  <g fill="#FFFFFF" opacity="0.14">
-    <rect x="520" y="120" width="200" height="26" rx="13"/>
-    <rect x="520" y="170" width="160" height="26" rx="13"/>
-    <rect x="520" y="220" width="180" height="26" rx="13"/>
+  <circle cx="650" cy="110" r="150" fill="#F5D98B" opacity="0.14"/>
+  <g fill="#FFFFFF" opacity="0.16">
+    <rect x="250" y="220" width="70" height="180" rx="8"/>
+    <rect x="350" y="170" width="70" height="230" rx="8"/>
+    <rect x="450" y="260" width="70" height="140" rx="8"/>
   </g>
-  <text x="60" y="140" font-family="Arial, sans-serif" font-size="22" letter-spacing="4" fill="#E8CCF0">PENGUMUMAN AKADEMIK</text>
-  <text x="60" y="196" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#FFFFFF">Sampul Berita</text>
-  <text x="60" y="440" font-family="Arial, sans-serif" font-size="22" fill="#E8CCF0">Institut Karya Bangsa</text>
+  <path d="M240 200 360 130 470 190 560 110" fill="none" stroke="#F5D98B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+  <g fill="#F5D98B" opacity="0.8">
+    <circle cx="240" cy="200" r="10"/>
+    <circle cx="360" cy="130" r="10"/>
+    <circle cx="470" cy="190" r="10"/>
+    <circle cx="560" cy="110" r="10"/>
+  </g>
 </svg>

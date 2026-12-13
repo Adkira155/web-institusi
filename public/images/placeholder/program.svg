@@ -7,11 +7,10 @@
   </defs>
   <rect width="800" height="500" fill="url(#programBg)"/>
   <circle cx="650" cy="120" r="160" fill="#F5D98B" opacity="0.12"/>
-  <g fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.35">
-    <rect x="520" y="250" width="180" height="130" rx="12"/>
-    <path d="M520 290 H700 M580 250 V380"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <path d="M400 150 270 215l130 65 130-65Z"/>
+    <path d="M320 245v70c0 25 160 25 160 0v-70"/>
+    <path d="M550 220v95"/>
   </g>
-  <text x="60" y="150" font-family="Arial, sans-serif" font-size="22" letter-spacing="4" fill="#BDC4EF">PROGRAM STUDI</text>
-  <text x="60" y="210" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#FFFFFF">Ilustrasi Prodi</text>
-  <text x="60" y="440" font-family="Arial, sans-serif" font-size="22" fill="#BDC4EF">Institut Karya Bangsa</text>
+  <circle cx="550" cy="330" r="14" fill="#F5D98B" opacity="0.85"/>
 </svg>

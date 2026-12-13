@@ -1,15 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sampul berita dua">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ilustrasi berita teknologi">
   <defs>
     <linearGradient id="news2" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0F5E5A"/>
-      <stop offset="1" stop-color="#0B3B3B"/>
+      <stop offset="0" stop-color="#2456A0"/>
+      <stop offset="1" stop-color="#0A2447"/>
     </linearGradient>
   </defs>
   <rect width="800" height="500" fill="url(#news2)"/>
-  <circle cx="150" cy="400" r="180" fill="#F5D98B" opacity="0.12"/>
-  <path d="M520 360 L620 220 L720 360 Z" fill="#FFFFFF" opacity="0.12"/>
-  <circle cx="620" cy="180" r="46" fill="#F5D98B" opacity="0.4"/>
-  <text x="60" y="140" font-family="Arial, sans-serif" font-size="22" letter-spacing="4" fill="#BDEFE9">AKTIVITAS MAHASISWA</text>
-  <text x="60" y="196" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#FFFFFF">Sampul Berita</text>
-  <text x="60" y="440" font-family="Arial, sans-serif" font-size="22" fill="#BDEFE9">Institut Karya Bangsa</text>
+  <circle cx="640" cy="120" r="150" fill="#F5D98B" opacity="0.14"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.5">
+    <rect x="320" y="170" width="160" height="160" rx="18"/>
+    <path d="M400 170v-40M400 370v-40M320 250h-40M520 250h-40"/>
+    <circle cx="400" cy="250" r="40"/>
+  </g>
+  <g fill="#F5D98B" opacity="0.7">
+    <circle cx="400" cy="130" r="9"/>
+    <circle cx="400" cy="410" r="9"/>
+    <circle cx="280" cy="250" r="9"/>
+    <circle cx="560" cy="250" r="9"/>
+  </g>
 </svg>

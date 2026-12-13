@@ -44,4 +44,20 @@ class News extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    /**
+     * URL gambar sampul berita dengan cadangan placeholder.
+     */
+    public function coverImageUrl(): string
+    {
+        if (blank($this->cover_image)) {
+            return asset('images/placeholder/news-1.svg');
+        }
+
+        if (str_starts_with($this->cover_image, 'http://') || str_starts_with($this->cover_image, 'https://')) {
+            return $this->cover_image;
+        }
+
+        return asset($this->cover_image);
+    }
 }

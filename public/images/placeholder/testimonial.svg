@@ -6,8 +6,7 @@
     </linearGradient>
   </defs>
   <rect width="400" height="400" fill="url(#testiBg)"/>
-  <circle cx="200" cy="160" r="70" fill="#FFFFFF" opacity="0.9"/>
-  <path d="M90 360 C90 270 135 230 200 230 C265 230 310 270 310 360 Z" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="200" cy="160" r="70" fill="#FFFFFF" opacity="0.92"/>
+  <path d="M90 360C90 270 135 230 200 230C265 230 310 270 310 360Z" fill="#FFFFFF" opacity="0.92"/>
   <circle cx="300" cy="80" r="50" fill="#F5D98B" opacity="0.2"/>
-  <text x="200" y="392" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" letter-spacing="3" fill="#F5D98B">FOTO TESTIMONI</text>
 </svg>

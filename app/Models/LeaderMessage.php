@@ -25,4 +25,20 @@ class LeaderMessage extends Model
             'is_active' => 'boolean',
         ];
     }
+
+    /**
+     * URL foto pimpinan dengan cadangan placeholder.
+     */
+    public function photoUrl(): string
+    {
+        if (blank($this->photo)) {
+            return asset('images/placeholder/leader.svg');
+        }
+
+        if (str_starts_with($this->photo, 'http://') || str_starts_with($this->photo, 'https://')) {
+            return $this->photo;
+        }
+
+        return asset($this->photo);
+    }
 }

@@ -48,8 +48,7 @@
             </div>
         @endforeach
 
-        <div class="absolute inset-0 bg-gradient-to-r from-midnight/95 via-midnight/80 to-midnight/25"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-midnight/70 via-midnight/10 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-midnight/85 via-midnight/55 to-midnight/30"></div>
     </div>
 
     <div class="container-page relative flex min-h-[560px] items-center pb-40 pt-24 sm:pb-44 lg:min-h-[640px] lg:pb-48">
