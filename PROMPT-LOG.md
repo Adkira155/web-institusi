@@ -12,7 +12,7 @@
 | 2   | A. Audit proyek (Plan)                | Hy4 flash Free      | Selesai |
 | 3   | 0. Login Breeze                       | DeepSeek Flash Free | Selesai |
 | 4   | A2. Database dan seeder               | DeepSeek Flash Free | Selesai |
-| 5   | B1. Layout, navbar, footer, hero      |                     | Belum   |
+| 5   | B1. Layout, navbar, footer, hero      |                     | Selesai |
 | 6   | B2. Seksi beranda                     |                     | Belum   |
 | 7   | B3. Halaman berita, pengumuman, prodi |                     | Belum   |
 | 8   | C. RBAC                               |                     | Belum   |
@@ -83,6 +83,18 @@
 ---
 
 ## 5. B1. Layout, navbar, footer, hero
+
+**Model:** DeepSeek Flash Free
+
+**Prompt (ringkas):** Membuat frontend publik bagian 1 mengikuti `design/DESIGN.md`: layout Blade utama dengan komponen terpisah (topbar, navbar sticky dengan hamburger menu Alpine.js, footer 4 kolom dengan tautan sistem informasi dari tabel `system_links`), HomeController, dan halaman beranda berisi hero slider otomatis dari tabel `hero_slides` (tombol next/prev, indikator, overlay gelap). Seluruh data dari database, warna utama dari satu variabel yang mudah diganti.
+
+**Hasil:** Berhasil. `npm run build` selesai tanpa error. Beranda menampilkan topbar, navbar sticky, hero slider otomatis, dan footer 4 kolom. Footer memuat 5 tautan sistem informasi yang terbuka di tab baru. Menu hamburger berfungsi di lebar 375 px. Warna sesuai `DESIGN.md`.
+
+**Kendala dan solusi:** Tidak ada kendala.
+
+---
+
+## 6. B2. Seksi beranda
 
 **Model:**
 
