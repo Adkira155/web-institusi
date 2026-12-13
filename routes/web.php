@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Admin\PlaceholderController as AdminPlaceholderController;
@@ -43,8 +44,11 @@ Route::prefix('admin')
             ->except(['show'])
             ->parameters(['berita' => 'news']);
 
+        Route::resource('pengumuman', AdminAnnouncementController::class)
+            ->except(['show'])
+            ->parameters(['pengumuman' => 'announcement']);
+
         $modules = [
-            'pengumuman' => 'Pengumuman',
             'hero' => 'Hero',
             'sambutan' => 'Sambutan',
             'visimisi' => 'Visi & Misi',

@@ -41,6 +41,10 @@ class AnnouncementController extends Controller
             ->where('status', 'published')
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now())
+            ->where(function ($query) {
+                $query->whereNull('expires_at')
+                    ->orWhere('expires_at', '>=', now());
+            })
             ->firstOrFail();
 
         return view('public.announcements.show', [

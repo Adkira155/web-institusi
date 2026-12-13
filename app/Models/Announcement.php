@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
     'title',
@@ -52,6 +53,10 @@ class Announcement extends Model
             return $this->attachment;
         }
 
-        return asset($this->attachment);
+        if (str_starts_with($this->attachment, 'images/') || str_starts_with($this->attachment, 'storage/')) {
+            return asset($this->attachment);
+        }
+
+        return Storage::disk(config('filesystems.default'))->url($this->attachment);
     }
 }
