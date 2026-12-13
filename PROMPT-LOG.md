@@ -11,7 +11,7 @@
 | 1   | Setup 9Router dan OpenCode            | DeepSeek Flash Free | Selesai |
 | 2   | A. Audit proyek (Plan)                | Hy4 flash Free      | Selesai |
 | 3   | 0. Login Breeze                       | DeepSeek Flash Free | Selesai |
-| 4   | A2. Database dan seeder               |                     | Belum   |
+| 4   | A2. Database dan seeder               | DeepSeek Flash Free | Selesai |
 | 5   | B1. Layout, navbar, footer, hero      |                     | Belum   |
 | 6   | B2. Seksi beranda                     |                     | Belum   |
 | 7   | B3. Halaman berita, pengumuman, prodi |                     | Belum   |
@@ -66,10 +66,23 @@
 
 1. Sebelum tahap ini, `php artisan route:list` hanya menampilkan 4 route dan tidak ada route `login`, sehingga login perlu dipasang. Solusi: menjalankan prompt Breeze di OpenCode mode Build.
 2. Perintah `git commit` sebelum tahap ini menampilkan "nothing to commit, working tree clean". Ini bukan error: semua perubahan sebelumnya sudah ter-commit.
+3. Git menampilkan peringatan `CRLF will be replaced by LF` pada `package.json`. Ini hanya peringatan perbedaan akhir baris antara Windows dan Git, bukan error, dan commit tetap berhasil.
 
 ---
 
 ## 4. A2. Database dan seeder
+
+**Model:** DeepSeek Flash Free
+
+**Prompt (ringkas):** Membuat migration, model Eloquent, dan seeder untuk 10 tabel konten (site_settings, hero_slides, leader_messages, news, announcements, vision_missions, study_programs, facilities, testimonials, system_links). Data contoh berbahasa Indonesia yang realistis, gambar memakai placeholder SVG lokal, tanpa controller dan view, serta tanpa raw SQL atau fungsi khusus MySQL.
+
+**Hasil:** Berhasil. Perintah `php artisan migrate:fresh --seed` berjalan tanpa error dan seluruh seeder berstatus DONE. Sepuluh tabel konten terbentuk dan terisi data contoh (hero, sambutan pimpinan, berita, pengumuman, visi-misi, program studi, fasilitas, testimoni, tautan sistem informasi), serta diverifikasi di phpMyAdmin.
+
+**Kendala dan solusi:** Tidak ada kendala.
+
+---
+
+## 5. B1. Layout, navbar, footer, hero
 
 **Model:**
 
