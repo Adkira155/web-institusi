@@ -1,0 +1,77 @@
+# PROMPT-LOG
+
+**Nama:** [Adinda Ridha Salsabila]
+**NIM:** [C030325002]
+**Proyek:** Website Profil Institusi (Laravel + MySQL + OpenCode + 9Router)
+
+## Ringkasan Tahap
+
+| No  | Tahap                                 | Model               | Status  |
+| --- | ------------------------------------- | ------------------- | ------- |
+| 1   | Setup 9Router dan OpenCode            | DeepSeek Flash Free | Selesai |
+| 2   | A. Audit proyek (Plan)                | Hy4 flash Free      | Selesai |
+| 3   | 0. Login Breeze                       |                     | Belum   |
+| 4   | A2. Database dan seeder               |                     | Belum   |
+| 5   | B1. Layout, navbar, footer, hero      |                     | Belum   |
+| 6   | B2. Seksi beranda                     |                     | Belum   |
+| 7   | B3. Halaman berita, pengumuman, prodi |                     | Belum   |
+| 8   | C. RBAC                               |                     | Belum   |
+| 9   | D1. CRUD Berita dan Pengumuman        |                     | Belum   |
+| 10  | D2. CRUD modul lainnya                |                     | Belum   |
+| 11  | E. Pengujian dan perapian             |                     | Belum   |
+| 12  | Modul tambahan mandiri                |                     | Belum   |
+
+---
+
+## 1. Setup 9Router dan OpenCode
+
+**Model:** DeepSeek Flash Free (melalui 9Router)
+
+**Prompt (ringkas):** Menginstal 9Router, menghubungkan provider OpenCode Free, membuat API key lokal, dan menulis `opencode.json` untuk OpenCode.
+
+**Hasil:** Berhasil. OpenCode menjawab "siap" lewat model 9Router dalam 3,2 detik.
+
+**Kendala dan solusi:**
+
+1. `ECONNREFUSED`: 9Router belum berjalan. Solusi: jalankan `9router` di terminal terpisah sebelum membuka OpenCode.
+2. `Missing API key`: variabel lingkungan tidak terbaca di terminal editor. Solusi: tulis `apiKey` langsung di `opencode.json`, lalu masukkan `opencode.json` ke `.gitignore`.
+3. Kolom Models di menu CLI Tools tidak bisa diisi. Solusi: konfigurasi manual lewat `opencode.json`.
+
+---
+
+## 2. A. Audit proyek (mode Plan)
+
+**Model:** Hy4 flash Free
+
+**Prompt (ringkas):** Memeriksa proyek tanpa mengubah berkas, melaporkan versi, route, model, view, serta status Tailwind dan Alpine, lalu menyusun rencana tahap A sampai E.
+
+**Hasil:** Rencana 5 tahap tersusun. Tidak ada berkas yang diubah. Proyek memakai Laravel 13, PHP 8.3, dan PHPUnit.
+
+**Kendala dan solusi:**
+
+1. Dialog pertanyaan OpenCode macet. Solusi: tutup terminal, lalu jalankan `opencode -c`.
+2. Agen meminta pemasangan Laravel Boost dari `AGENTS.md` lama. Solusi: mengganti seluruh isi `AGENTS.md` dengan aturan wajib dari modul.
+
+---
+
+## 3. 0. Login Breeze
+
+**Model:**
+
+**Prompt (ringkas):**
+
+**Hasil:**
+
+**Kendala dan solusi:**
+
+---
+
+## 4. A2. Database dan seeder
+
+**Model:**
+
+**Prompt (ringkas):**
+
+**Hasil:**
+
+**Kendala dan solusi:**
