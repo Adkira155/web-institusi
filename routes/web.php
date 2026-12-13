@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Admin\PlaceholderController as AdminPlaceholderController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\HomeController;
@@ -38,8 +39,11 @@ Route::prefix('admin')
     ->group(function () {
         Route::get('/', AdminDashboardController::class)->name('dashboard');
 
+        Route::resource('berita', AdminNewsController::class)
+            ->except(['show'])
+            ->parameters(['berita' => 'news']);
+
         $modules = [
-            'berita' => 'Berita',
             'pengumuman' => 'Pengumuman',
             'hero' => 'Hero',
             'sambutan' => 'Sambutan',

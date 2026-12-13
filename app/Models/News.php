@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
     'title',
@@ -58,6 +59,10 @@ class News extends Model
             return $this->cover_image;
         }
 
-        return asset($this->cover_image);
+        if (str_starts_with($this->cover_image, 'images/') || str_starts_with($this->cover_image, 'storage/')) {
+            return asset($this->cover_image);
+        }
+
+        return Storage::disk(config('filesystems.default'))->url($this->cover_image);
     }
 }
