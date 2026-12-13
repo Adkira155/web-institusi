@@ -206,13 +206,17 @@
 
 ## 14. D2a. CRUD Hero Slider, Fasilitas, dan Testimoni
 
-**Model:** [ISI: misalnya Kiro Sonnet 4.5 / Opus 4.5 melalui 9Router]
+**Model:** Kiro Claude Sonnet 4.5 (melalui 9Router)
 
-**Prompt (ringkas):** [ISI]
+**Prompt (ringkas):** Mengerjakan hanya tahap D2a: membuat CRUD admin untuk modul Hero Slider, Fasilitas, dan Testimoni (resource controller di namespace Admin, FormRequest, Policy, view index/create/edit berbahasa Indonesia). Fitur khusus: ubah urutan (`sort_order`) dan toggle aktif/nonaktif (`is_active`) langsung dari tabel index, unggah gambar/foto ke storage publik maksimal 2 MB (jpg/jpeg/png/webp), serta menghapus berkas lama dari storage saat gambar diganti atau data dihapus.
 
-**Hasil:** [ISI]
+**Hasil:** Perintah `php artisan migrate:fresh --seed` berjalan sukses dan `php artisan route:list --path=admin` menampilkan seluruh route resource beserta `toggle-active` dan `update-order` untuk `/admin/hero`, `/admin/fasilitas`, dan `/admin/testimoni`. [ISI: lengkapi dengan hasil uji di browser—tambah, ubah, toggle aktif/nonaktif, ubah urutan langsung dari tabel, hapus data beserta berkas di `storage/app/public`, perubahan tampil di halaman publik, serta uji akses role `editor` mendapat 403.]
 
-**Kendala dan solusi:** [ISI]
+**Kendala dan solusi:**
+
+1. Kuota harian provider **OpenCode Free** habis (`Free usage exceeded, subscribe to Go`), sehingga seluruh model berawalan `oc/` terkena limit. Solusi: menghubungkan provider **Kiro AI** lewat OAuth di dashboard 9Router, menambahkan model `kr/claude-sonnet-4.5` ke `opencode.json`, lalu mengganti model aktif melalui perintah `/models`.
+2. Saat proses Build berlangsung, muncul error `[429] CREDIT_CONSUMPTION_RATE_EXCEEDED (reset after 1m 4s)` karena batas kecepatan permintaan per menit dari Kiro AI. Solusi: menunggu ±1–2 menit hingga batas kecepatan reset, kemudian melanjutkan pembuatan sisa berkas D2a.
+3. Penyesuaian rencana sebelum Build: pada mode Plan, agen awalnya membatasi kolom `origin` testimoni maksimal 20 karakter, foto 1 MB, serta belum menyertakan kontrol urutan dan status langsung di tabel index. Solusi: memberikan koreksi pada mode Plan (`origin` menjadi `max:100`, gambar/foto maks 2 MB, dan menambahkan route `PATCH` `toggle-active` serta `update-order`) sebelum menyetujui Build.
 
 ---
 
