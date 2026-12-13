@@ -23,13 +23,21 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('layouts.public', function ($view) {
-            $view->with([
-                'siteSetting' => SiteSetting::query()->first(),
-                'systemLinks' => SystemLink::query()
+            try {
+                $siteSetting = SiteSetting::query()->first();
+                $systemLinks = SystemLink::query()
                     ->where('is_active', true)
                     ->orderBy('sort_order')
                     ->orderBy('name')
-                    ->get(),
+                    ->get();
+            } catch (\Throwable $exception) {
+                $siteSetting = null;
+                $systemLinks = collect();
+            }
+
+            $view->with([
+                'siteSetting' => $siteSetting,
+                'systemLinks' => $systemLinks,
             ]);
         });
     }

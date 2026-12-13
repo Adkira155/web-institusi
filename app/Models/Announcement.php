@@ -28,4 +28,20 @@ class Announcement extends Model
             'expires_at' => 'datetime',
         ];
     }
+
+    /**
+     * URL berkas lampiran pengumuman.
+     */
+    public function attachmentUrl(): ?string
+    {
+        if (blank($this->attachment)) {
+            return null;
+        }
+
+        if (str_starts_with($this->attachment, 'http://') || str_starts_with($this->attachment, 'https://')) {
+            return $this->attachment;
+        }
+
+        return asset($this->attachment);
+    }
 }

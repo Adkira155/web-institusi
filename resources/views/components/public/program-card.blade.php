@@ -1,10 +1,10 @@
 @props(['program'])
 
 @php
-    $detailUrl = url('/program-studi/'.$program->slug);
+    $detailUrl = route('study-programs.show', $program->slug);
 @endphp
 
-<article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-[0_4px_20px_-2px_rgba(31,36,51,0.05)] transition-all duration-150 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_8px_24px_-4px_rgba(36,86,160,0.14)]">
+<article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-card-soft transition-all duration-150 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-card-hover">
     <div class="relative aspect-[16/9] overflow-hidden bg-warm-gray">
         <img
             src="{{ $program->imageUrl() }}"
@@ -36,6 +36,18 @@
         <p class="mt-2 line-clamp-3 text-sm leading-6 text-muted">
             {{ $program->description }}
         </p>
+
+        @if ($program->head_of_program)
+            <p class="mt-3 flex items-start gap-2 text-xs leading-5 text-muted">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0" />
+                </svg>
+                <span>
+                    Ketua Prodi:
+                    <span class="font-semibold text-midnight">{{ $program->head_of_program }}</span>
+                </span>
+            </p>
+        @endif
 
         <div class="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4">
             <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-muted">

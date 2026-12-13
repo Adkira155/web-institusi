@@ -5,12 +5,12 @@
 
     $quickLinks = [
         ['label' => 'Beranda', 'url' => route('home')],
-        ['label' => 'Profil', 'url' => url('/profil')],
-        ['label' => 'Program Studi', 'url' => url('/program-studi')],
-        ['label' => 'Berita', 'url' => url('/berita')],
-        ['label' => 'Pengumuman', 'url' => url('/pengumuman')],
-        ['label' => 'Fasilitas', 'url' => url('/fasilitas')],
-        ['label' => 'Kontak', 'url' => url('/kontak')],
+        ['label' => 'Profil', 'url' => route('profil')],
+        ['label' => 'Program Studi', 'url' => route('study-programs.index')],
+        ['label' => 'Berita', 'url' => route('news.index')],
+        ['label' => 'Pengumuman', 'url' => route('announcements.index')],
+        ['label' => 'Fasilitas', 'url' => route('facilities.index')],
+        ['label' => 'Kontak', 'url' => route('contact.index')],
     ];
 
     $institutionName = $siteSetting?->institution_name ?? config('app.name');

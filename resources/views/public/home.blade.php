@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Beranda')
+@section('description', e($heroSlides->first()?->subtitle ?? $heroSlides->first()?->title ?? config('app.name')))
 
 @section('content')
     <x-public.hero-slider :slides="$heroSlides" />
@@ -12,7 +13,7 @@
                     <div class="relative lg:col-span-5">
                         <div class="absolute -inset-3 -z-10 rounded-lg bg-gold/40" aria-hidden="true"></div>
 
-                        <div class="overflow-hidden rounded-lg border border-line bg-warm-gray shadow-[0_12px_40px_-12px_rgba(31,36,51,0.25)]">
+                        <div class="overflow-hidden rounded-lg border border-line bg-warm-gray shadow-deep">
                             <img
                                 src="{{ $leaderMessage->photoUrl() }}"
                                 alt="Foto {{ $leaderMessage->name }}, {{ $leaderMessage->position }}"
@@ -52,7 +53,7 @@
                             </div>
 
                             <a
-                                href="{{ url('/profil') }}"
+                                href="{{ route('profil') }}"
                                 class="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-[15px] font-semibold text-white transition-colors duration-150 ease-out hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                             >
                                 Selengkapnya
@@ -76,7 +77,7 @@
                     title="Berita Terbaru"
                     description="Ikuti perkembangan kegiatan, prestasi, dan inovasi terbaru dari lingkungan institusi."
                     action-label="Lihat Semua Berita"
-                    :action-url="url('/berita')"
+                    :action-url="route('news.index')"
                 />
 
                 <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -97,46 +98,12 @@
                     title="Pengumuman Aktif"
                     description="Daftar pengumuman yang masih berlaku beserta tanggal publikasinya."
                     action-label="Lihat Semua Pengumuman"
-                    :action-url="url('/pengumuman')"
+                    :action-url="route('announcements.index')"
                 />
 
-                <ul class="mt-10 divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface shadow-[0_4px_20px_-2px_rgba(31,36,51,0.05)]">
+                <ul class="mt-10 divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface shadow-card-soft">
                     @foreach ($announcements as $announcement)
-                        @php
-                            $announcementUrl = url('/pengumuman/'.$announcement->slug);
-                        @endphp
-
-                        <li>
-                            <a href="{{ $announcementUrl }}" class="group flex items-center gap-4 p-5 transition-colors duration-150 ease-out hover:bg-warm-gray sm:gap-6 sm:p-6">
-                                <span class="flex w-14 shrink-0 flex-col items-center justify-center rounded-md bg-warm-gray px-2 py-2 text-center group-hover:bg-surface">
-                                    <span class="font-display text-xl font-bold leading-none text-midnight">
-                                        {{ $announcement->published_at->locale('id')->translatedFormat('d') }}
-                                    </span>
-                                    <span class="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-primary">
-                                        {{ $announcement->published_at->locale('id')->translatedFormat('M') }}
-                                    </span>
-                                </span>
-
-                                <span class="min-w-0 flex-1">
-                                    <span class="block font-display text-base font-semibold leading-6 text-midnight transition-colors duration-150 ease-out group-hover:text-primary sm:text-lg">
-                                        {{ $announcement->title }}
-                                    </span>
-                                    <span class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-                                        <time datetime="{{ $announcement->published_at->toIso8601String() }}">
-                                            Dipublikasikan {{ $announcement->published_at->locale('id')->translatedFormat('d F Y') }}
-                                        </time>
-                                        @if ($announcement->expires_at)
-                                            <span class="h-1 w-1 rounded-full bg-muted/50" aria-hidden="true"></span>
-                                            <span>Berlaku hingga {{ $announcement->expires_at->locale('id')->translatedFormat('d F Y') }}</span>
-                                        @endif
-                                    </span>
-                                </span>
-
-                                <svg class="h-5 w-5 shrink-0 text-muted transition-colors duration-150 ease-out group-hover:text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-                                </svg>
-                            </a>
-                        </li>
+                        <x-public.announcement-item :announcement="$announcement" />
                     @endforeach
                 </ul>
             </div>
@@ -155,7 +122,7 @@
 
                 <div class="mt-10 grid gap-6 md:grid-cols-2">
                     @if ($vision)
-                        <article class="flex h-full flex-col rounded-md bg-midnight p-6 text-white shadow-[0_4px_20px_-2px_rgba(31,36,51,0.06)] sm:p-8">
+                        <article class="flex h-full flex-col rounded-md bg-midnight p-6 text-white shadow-card sm:p-8">
                             <span class="inline-flex h-12 w-12 items-center justify-center rounded-md bg-gold text-midnight">
                                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
@@ -174,7 +141,7 @@
                     @endif
 
                     @if ($missions->isNotEmpty())
-                        <article class="flex h-full flex-col rounded-md border border-line bg-surface p-6 shadow-[0_4px_20px_-2px_rgba(31,36,51,0.05)] sm:p-8">
+                        <article class="flex h-full flex-col rounded-md border border-line bg-surface p-6 shadow-card-soft sm:p-8">
                             <span class="inline-flex h-12 w-12 items-center justify-center rounded-md bg-primary text-white">
                                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 0 1 6.208.682l.108.054a9 9 0 0 0 6.086.71l3.114-.732a48.524 48.524 0 0 1-.005-10.499l-3.11.732a9 9 0 0 1-6.085-.711l-.108-.054a9 9 0 0 0-6.208-.682L3 4.5M3 15V4.5" />
@@ -213,7 +180,7 @@
                     title="Program Studi"
                     description="Jelajahi program studi dengan jenjang dan akreditasi yang sesuai dengan minat Anda."
                     action-label="Lihat Semua Program Studi"
-                    :action-url="url('/program-studi')"
+                    :action-url="route('study-programs.index')"
                 />
 
                 <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -234,34 +201,12 @@
                     title="Fasilitas Kampus"
                     description="Lingkungan belajar yang nyaman dan lengkap untuk mendukung kegiatan akademik maupun non-akademik."
                     action-label="Lihat Semua Fasilitas"
-                    :action-url="url('/fasilitas')"
+                    :action-url="route('facilities.index')"
                 />
 
                 <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($facilities as $facility)
-                        <a
-                            href="{{ url('/fasilitas') }}"
-                            class="group relative block overflow-hidden rounded-md border border-line bg-midnight shadow-[0_4px_20px_-2px_rgba(31,36,51,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                        >
-                            <img
-                                src="{{ $facility->imageUrl() }}"
-                                alt="Fasilitas {{ $facility->name }}"
-                                loading="lazy"
-                                decoding="async"
-                                class="aspect-[4/3] w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
-                            >
-
-                            <div class="absolute inset-0 bg-gradient-to-t from-midnight/95 via-midnight/40 to-transparent" aria-hidden="true"></div>
-
-                            <span class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-5">
-                                <span class="font-display text-base font-semibold text-white sm:text-lg">
-                                    {{ $facility->name }}
-                                </span>
-                                <svg class="h-5 w-5 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3" />
-                                </svg>
-                            </span>
-                        </a>
+                        <x-public.facility-card :facility="$facility" :href="route('facilities.index')" />
                     @endforeach
                 </div>
             </div>
@@ -288,7 +233,7 @@
                             ];
                         @endphp
 
-                        <article class="flex h-full flex-col rounded-md border border-line bg-surface p-6 shadow-[0_4px_20px_-2px_rgba(31,36,51,0.05)] transition-colors duration-150 ease-out hover:border-primary/30 sm:p-8">
+                        <article class="flex h-full flex-col rounded-md border border-line bg-surface p-6 shadow-card-soft transition-colors duration-150 ease-out hover:border-primary/30 sm:p-8">
                             <svg class="h-8 w-8 text-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M7.17 6A5.17 5.17 0 0 0 2 11.17V18h6.83v-6.83H5.17A2 2 0 0 1 7.17 9V6Zm10 0A5.17 5.17 0 0 0 12 11.17V18h6.83v-6.83h-3.66A2 2 0 0 1 17.17 9V6Z" />
                             </svg>

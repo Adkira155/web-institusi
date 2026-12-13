@@ -3,18 +3,18 @@
 @php
     $navigation = [
         ['label' => 'Beranda', 'url' => route('home'), 'active' => request()->routeIs('home')],
-        ['label' => 'Profil', 'url' => url('/profil'), 'active' => request()->is('profil*')],
-        ['label' => 'Program Studi', 'url' => url('/program-studi'), 'active' => request()->is('program-studi*')],
-        ['label' => 'Berita', 'url' => url('/berita'), 'active' => request()->is('berita*')],
-        ['label' => 'Pengumuman', 'url' => url('/pengumuman'), 'active' => request()->is('pengumuman*')],
-        ['label' => 'Fasilitas', 'url' => url('/fasilitas'), 'active' => request()->is('fasilitas*')],
-        ['label' => 'Kontak', 'url' => url('/kontak'), 'active' => request()->is('kontak*')],
+        ['label' => 'Profil', 'url' => route('profil'), 'active' => request()->routeIs('profil')],
+        ['label' => 'Program Studi', 'url' => route('study-programs.index'), 'active' => request()->is('program-studi*')],
+        ['label' => 'Berita', 'url' => route('news.index'), 'active' => request()->is('berita*')],
+        ['label' => 'Pengumuman', 'url' => route('announcements.index'), 'active' => request()->is('pengumuman*')],
+        ['label' => 'Fasilitas', 'url' => route('facilities.index'), 'active' => request()->is('fasilitas*')],
+        ['label' => 'Kontak', 'url' => route('contact.index'), 'active' => request()->is('kontak*')],
     ];
 
     $institutionName = $siteSetting?->institution_name ?? config('app.name');
 @endphp
 
-<header x-data="{ open: false }" class="sticky top-0 z-50 border-b border-line bg-surface shadow-[0_2px_12px_-6px_rgba(31,36,51,0.18)]">
+<header x-data="{ open: false }" class="sticky top-0 z-50 border-b border-line bg-surface shadow-nav">
     <nav class="container-page flex h-20 items-center justify-between gap-6" aria-label="Navigasi utama">
         <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-3">
             <img
@@ -82,6 +82,7 @@
                     href="{{ $item['url'] }}"
                     class="block rounded-md px-3 py-2.5 text-sm font-semibold transition-colors duration-150 ease-out {{ $item['active'] ? 'bg-primary/10 text-primary' : 'text-midnight hover:bg-primary/5 hover:text-primary' }}"
                     @if ($item['active']) aria-current="page" @endif
+                    @click="open = false"
                 >
                     {{ $item['label'] }}
                 </a>
@@ -90,6 +91,7 @@
             <a
                 href="{{ auth()->check() ? url('/dashboard') : route('login') }}"
                 class="mt-2 flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 ease-out hover:bg-primary/90"
+                @click="open = false"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0" />

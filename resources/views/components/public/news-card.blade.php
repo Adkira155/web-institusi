@@ -1,14 +1,14 @@
 @props(['news'])
 
 @php
-    $detailUrl = url('/berita/'.$news->slug);
+    $detailUrl = route('news.show', $news->slug);
     $publishedLabel = $news->published_at
         ? $news->published_at->locale('id')->translatedFormat('d F Y')
         : null;
     $publishedIso = $news->published_at?->toIso8601String();
 @endphp
 
-<article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-[0_4px_20px_-2px_rgba(31,36,51,0.06)] transition-all duration-150 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_8px_24px_-4px_rgba(36,86,160,0.14)]">
+<article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-card transition-all duration-150 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-card-hover">
     <a href="{{ $detailUrl }}" class="block aspect-[16/10] overflow-hidden bg-warm-gray">
         <img
             src="{{ $news->coverImageUrl() }}"
