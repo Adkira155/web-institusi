@@ -6,8 +6,11 @@ use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
 use App\Http\Controllers\Admin\HeroSlideController as AdminHeroSlideController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Admin\PlaceholderController as AdminPlaceholderController;
+use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
+use App\Http\Controllers\Admin\SystemLinkController as AdminSystemLinkController;
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\VisionMissionController as AdminVisionMissionController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Public\AnnouncementController;
@@ -90,11 +93,45 @@ Route::prefix('admin')
                 ->name('testimoni.update-order');
         });
 
+        // Program Studi
+        Route::middleware('can:prodi.lihat')->group(function () {
+            Route::resource('prodi', AdminStudyProgramController::class)
+                ->except(['show'])
+                ->parameters(['prodi' => 'studyProgram']);
+            Route::patch('prodi/{studyProgram}/toggle-active', [AdminStudyProgramController::class, 'toggleActive'])
+                ->middleware('can:prodi.ubah')
+                ->name('prodi.toggle-active');
+            Route::patch('prodi/{studyProgram}/update-order', [AdminStudyProgramController::class, 'updateOrder'])
+                ->middleware('can:prodi.ubah')
+                ->name('prodi.update-order');
+        });
+
+        // Tautan Sistem
+        Route::middleware('can:tautansistem.lihat')->group(function () {
+            Route::resource('tautansistem', AdminSystemLinkController::class)
+                ->except(['show'])
+                ->parameters(['tautansistem' => 'systemLink']);
+            Route::patch('tautansistem/{systemLink}/toggle-active', [AdminSystemLinkController::class, 'toggleActive'])
+                ->middleware('can:tautansistem.ubah')
+                ->name('tautansistem.toggle-active');
+            Route::patch('tautansistem/{systemLink}/update-order', [AdminSystemLinkController::class, 'updateOrder'])
+                ->middleware('can:tautansistem.ubah')
+                ->name('tautansistem.update-order');
+        });
+
+        // Visi-Misi
+        Route::middleware('can:visimisi.lihat')->group(function () {
+            Route::resource('visimisi', AdminVisionMissionController::class)
+                ->except(['show'])
+                ->parameters(['visimisi' => 'visionMission']);
+            // Tidak ada toggle-active karena tidak ada field is_active
+            Route::patch('visimisi/{visionMission}/update-order', [AdminVisionMissionController::class, 'updateOrder'])
+                ->middleware('can:visimisi.ubah')
+                ->name('visimisi.update-order');
+        });
+
         $modules = [
             'sambutan' => 'Sambutan',
-            'visimisi' => 'Visi & Misi',
-            'prodi' => 'Program Studi',
-            'tautansistem' => 'Tautan Sistem',
             'role' => 'Role',
             'pengaturan' => 'Pengaturan',
         ];
