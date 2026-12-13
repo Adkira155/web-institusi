@@ -222,13 +222,13 @@
 
 ## 15. D2b. CRUD Program Studi, Tautan Sistem, dan Visi-Misi
 
-**Model:** [ISI]
+**Model:** Kiro Claude Sonnet 4.5 (melalui 9Router)
 
-**Prompt (ringkas):** [ISI]
+**Prompt (ringkas):** Mengerjakan hanya tahap D2b: membuat CRUD admin untuk modul Program Studi, Tautan Sistem Informasi, dan Visi-Misi (resource controller di namespace Admin, FormRequest, Policy, view index/create/edit berbahasa Indonesia). Program Studi memiliki slug unik otomatis dari nama dan jenjang (D3/D4/S1/S2/S3), unggah gambar maks 2 MB, toggle status, dan ubah urutan di tabel. Tautan Sistem memvalidasi format URL, toggle status, dan ubah urutan. Visi-Misi dikelompokkan berdasarkan tipe (`visi`, `misi`, `tujuan`) dengan ubah urutan langsung di tabel.
 
-**Hasil:** [ISI]
+**Hasil:** `php artisan route:list --path=admin` menampilkan 69 route aktif termasuk seluruh route `prodi`, `tautansistem`, dan `visimisi`, serta `npm run build` selesai tanpa error. [ISI: tulis hasil pengujianmu di browser untuk tambah, ubah, toggle status, ubah urutan, hapus data beserta berkas gambar prodi, perubahan tampil di halaman publik `/program-studi`, `/profil`, dan footer, serta akses role `editor` ditolak 403.]
 
-**Kendala dan solusi:** [ISI]
+**Kendala dan solusi:** Berkas `prompts-baru/prompt-D2b.md` tidak ditemukan saat sesi dimulai sehingga agen membaca struktur migration, model, dan permission yang ada untuk menyusun rencana kerja. [ISI: tambah kendala lain jika muncul saat uji browser, atau tulis tidak ada kendala lainnya.]
 
 ---
 
