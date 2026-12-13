@@ -15,13 +15,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::query()->firstOrCreate(
+        $this->call(RolePermissionSeeder::class);
+
+        $legacyAdmin = User::query()->firstOrCreate(
             ['email' => 'admin@ikb.ac.id'],
             [
                 'name' => 'Administrator Situs',
                 'password' => 'password',
+                'is_active' => true,
             ]
         );
+
+        $legacyAdmin->syncRoles(['super_admin']);
 
         $this->call([
             SiteSettingSeeder::class,

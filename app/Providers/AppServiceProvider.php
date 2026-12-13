@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer('layouts.public', function ($view) {
+        View::composer(['layouts.public', 'layouts.admin'], function ($view) {
             try {
                 $siteSetting = SiteSetting::query()->first();
                 $systemLinks = SystemLink::query()

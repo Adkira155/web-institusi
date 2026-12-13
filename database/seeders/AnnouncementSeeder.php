@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Announcement;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class AnnouncementSeeder extends Seeder
@@ -12,6 +13,8 @@ class AnnouncementSeeder extends Seeder
      */
     public function run(): void
     {
+        $userId = User::query()->value('id');
+
         $announcements = [
             [
                 'title' => 'Jadwal Ujian Tengah Semester Ganjil 2026/2027',
@@ -54,7 +57,7 @@ class AnnouncementSeeder extends Seeder
         foreach ($announcements as $item) {
             Announcement::query()->updateOrCreate(
                 ['slug' => $item['slug']],
-                $item
+                array_merge($item, ['user_id' => $userId])
             );
         }
     }

@@ -7,6 +7,10 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Peringatan Keamanan
+
+Seeder membuat akun contoh `superadmin@contoh.test`, `admin@contoh.test`, dan `editor@contoh.test` (serta akun administrator lama `admin@ikb.ac.id`) dengan kata sandi awal `password`. **Kata sandi tersebut wajib diganti sebelum dipakai di lingkungan produksi**, dan akun contoh yang tidak diperlukan harus dinonaktifkan atau dihapus.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

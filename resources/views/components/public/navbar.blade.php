@@ -48,7 +48,7 @@
 
         <div class="flex items-center gap-2">
             <a
-                href="{{ auth()->check() ? url('/dashboard') : route('login') }}"
+                href="{{ auth()->check() ? route('admin.dashboard') : route('login') }}"
                 class="hidden items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 ease-out hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:inline-flex"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -89,7 +89,7 @@
             @endforeach
 
             <a
-                href="{{ auth()->check() ? url('/dashboard') : route('login') }}"
+                href="{{ auth()->check() ? route('admin.dashboard') : route('login') }}"
                 class="mt-2 flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 ease-out hover:bg-primary/90"
                 @click="open = false"
             >

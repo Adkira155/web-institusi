@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\PlaceholderController as AdminPlaceholderController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Public\AnnouncementController;
@@ -27,9 +30,40 @@ Route::get('/fasilitas', [FacilityController::class, 'index'])->name('facilities
 
 Route::get('/kontak', [ContactController::class, 'index'])->name('contact.index');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::redirect('/dashboard', '/admin')->middleware('auth')->name('dashboard');
+
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'admin.access'])
+    ->group(function () {
+        Route::get('/', AdminDashboardController::class)->name('dashboard');
+
+        $modules = [
+            'berita' => 'Berita',
+            'pengumuman' => 'Pengumuman',
+            'hero' => 'Hero',
+            'sambutan' => 'Sambutan',
+            'visimisi' => 'Visi & Misi',
+            'prodi' => 'Program Studi',
+            'fasilitas' => 'Fasilitas',
+            'testimoni' => 'Testimoni',
+            'tautansistem' => 'Tautan Sistem',
+            'role' => 'Role',
+            'pengaturan' => 'Pengaturan',
+        ];
+
+        foreach ($modules as $slug => $label) {
+            Route::get($slug, AdminPlaceholderController::class)
+                ->defaults('module', $slug)
+                ->defaults('label', $label)
+                ->middleware("can:{$slug}.lihat")
+                ->name("{$slug}.index");
+        }
+
+        Route::resource('pengguna', AdminUserController::class)
+            ->except(['show'])
+            ->parameters(['pengguna' => 'user']);
+    });
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

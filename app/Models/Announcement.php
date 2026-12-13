@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'title',
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
     'published_at',
     'expires_at',
     'status',
+    'user_id',
 ])]
 class Announcement extends Model
 {
@@ -27,6 +29,14 @@ class Announcement extends Model
             'published_at' => 'datetime',
             'expires_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Relasi ke penulis pengumuman.
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     /**

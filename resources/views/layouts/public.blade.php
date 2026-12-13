@@ -18,6 +18,12 @@
             <x-public.navbar :site-setting="$siteSetting" />
 
             <main class="flex-1">
+                @if (session('success') || session('error') || session('status'))
+                    <div class="container-page pt-6">
+                        <x-flash-messages />
+                    </div>
+                @endif
+
                 @yield('content')
             </main>
 

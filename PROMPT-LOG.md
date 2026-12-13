@@ -4,22 +4,28 @@
 **NIM:** C030325002
 **Proyek:** Website Profil Institusi (Laravel + MySQL + OpenCode + 9Router)
 
+> Cara memakai berkas ini: bagian bertanda **[ISI]** wajib kamu isi sendiri setelah menjalankan prompt (model yang dipakai, hasil nyata, kendala yang benar-benar terjadi). Bagian "Prompt (ringkas)" sudah ditulis dan boleh kamu sesuaikan dengan prompt yang kamu pakai. Hapus kotak petunjuk ini dan semua teks "Petunjuk" sebelum dikumpulkan.
+
 ## Ringkasan Tahap
 
-| No  | Tahap                                 | Model               | Status  |
-| --- | ------------------------------------- | ------------------- | ------- |
-| 1   | Setup 9Router dan OpenCode            | DeepSeek Flash Free | Selesai |
-| 2   | A. Audit proyek (Plan)                | Hy4 flash Free      | Selesai |
-| 3   | 0. Login Breeze                       | DeepSeek Flash Free | Selesai |
-| 4   | A2. Database dan seeder               | DeepSeek Flash Free | Selesai |
-| 5   | B1. Layout, navbar, footer, hero      |                     | Selesai |
-| 6   | B2. Seksi beranda                     |                     | Selesai |
-| 7   | B3. Halaman berita, pengumuman, prodi |                     | Belum   |
-| 8   | C. RBAC                               |                     | Belum   |
-| 9   | D1. CRUD Berita dan Pengumuman        |                     | Belum   |
-| 10  | D2. CRUD modul lainnya                |                     | Belum   |
-| 11  | E. Pengujian dan perapian             |                     | Belum   |
-| 12  | Modul tambahan mandiri                |                     | Belum   |
+| No  | Tahap                                        | Model               | Status  |
+| --- | -------------------------------------------- | ------------------- | ------- |
+| 1   | Setup 9Router dan OpenCode                   | DeepSeek Flash Free | Selesai |
+| 2   | A. Audit proyek (Plan)                       | Hy4 flash Free      | Selesai |
+| 3   | 0. Login Breeze                              | DeepSeek Flash Free | Selesai |
+| 4   | A2. Database dan seeder                      | DeepSeek Flash Free | Selesai |
+| 5   | B1. Layout, navbar, footer, hero             | DeepSeek Flash Free | Selesai |
+| 6   | B2. Seksi beranda                            | DeepSeek Flash Free | Selesai |
+| 7   | B3a. Berita dan pengumuman (publik)          | DeepSeek Flash Free | Selesai |
+| 8   | B3b. Profil, program studi, fasilitas        | DeepSeek Flash Free | Selesai |
+| 9   | B3c. Kontak, halaman error, perapian         | DeepSeek Flash Free | Selesai |
+| 10  | C1. Paket, role, permission, seeder          | DeepSeek Flash Free | Selesai |
+| 11  | C2. Layout admin, route, dashboard           | DeepSeek Flash Free | Selesai |
+| 12  | C3. Manajemen pengguna dan feature test RBAC | DeepSeek Flash Free | Selesai |
+| 13  | D1. CRUD Berita dan Pengumuman               |                     | Belum   |
+| 14  | D2. CRUD modul lainnya                       |                     | Belum   |
+| 15  | E. Pengujian dan perapian                    |                     | Belum   |
+| 16  | Modul tambahan mandiri                       |                     | Belum   |
 
 ---
 
@@ -84,7 +90,7 @@
 
 ## 5. B1. Layout, navbar, footer, hero
 
-**Model:** DeepSeek Flash Free
+**Model:** [ISI]
 
 **Prompt (ringkas):** Membuat frontend publik bagian 1 mengikuti `design/DESIGN.md`: layout Blade utama dengan komponen terpisah (topbar, navbar sticky dengan hamburger menu Alpine.js, footer 4 kolom dengan tautan sistem informasi dari tabel `system_links`), HomeController, dan halaman beranda berisi hero slider otomatis dari tabel `hero_slides` (tombol next/prev, indikator, overlay gelap). Seluruh data dari database, warna utama dari satu variabel yang mudah diganti.
 
@@ -95,6 +101,134 @@
 ---
 
 ## 6. B2. Seksi beranda
+
+**Model:** [ISI]
+
+**Prompt (ringkas):** Melengkapi beranda dengan seksi di bawah hero, seluruhnya dari database dan memakai komponen Blade yang sudah ada: sambutan pimpinan (`leader_messages`), berita terbaru 3 sampai 6 kartu, pengumuman aktif yang belum berakhir, visi dan misi, program studi, fasilitas, dan testimoni. _(Petunjuk: sesuaikan dengan seksi yang benar-benar kamu minta di prompt B2.)_
+
+**Hasil:** [ISI. Tulis apa yang kamu lihat, contoh: `npm run build` tanpa error atau tidak; seksi mana saja yang tampil dengan data seeder; tampilan di 375 px dan 1366 px; ada tidaknya teks Lorem ipsum; tautan "Lihat Semua Berita" dan "Selengkapnya" masih mengarah ke halaman yang belum ada atau tidak.]
+
+**Kendala dan solusi:** [ISI. Tulis "Tidak ada kendala" bila memang tidak ada.]
+
+---
+
+## 7. B3a. Halaman Berita dan Pengumuman (publik)
+
+**Model:** [ISI]
+
+**Prompt (ringkas):** Mengerjakan hanya bagian B3a: `/berita` (daftar kartu, hanya status published dan tanggal terbit tidak di masa depan, paginasi, pencarian dengan `whereLike`), `/berita/{slug}` (judul, tanggal, penulis, gambar sampul, isi, berita terkait; draft atau slug tidak ada memberi 404), `/pengumuman` (aktif dan belum berakhir, paginasi), dan `/pengumuman/{slug}` (isi dan tautan lampiran). NewsController dan AnnouncementController terpisah, eager loading, breadcrumb, alt pada gambar, lazy loading, tanpa raw SQL.
+
+**Hasil:** [ISI. Cek dan tulis: `route:list --path=berita` dan `--path=pengumuman`; pencarian kata yang ada dan yang tidak ada; `/berita/ngawur` memberi 404; berita draft tidak tampil; tampilan 375 px dan 1366 px; hasil `npm run build`.]
+
+**Kendala dan solusi:** [ISI]
+
+---
+
+## 8. B3b. Halaman Profil, Program Studi, dan Fasilitas
+
+**Model:** [ISI]
+
+**Prompt (ringkas):** Mengerjakan hanya bagian B3b: `/profil` (sambutan lengkap, visi, misi, tujuan, ringkasan identitas dari `site_settings`), `/program-studi` (grid kartu, filter `?jenjang=`), `/program-studi/{slug}` (detail; slug tidak ada memberi 404), dan `/fasilitas` (galeri dengan modal Alpine.js). Controller terpisah, semua data dari database, responsif, semua tautan navbar dan beranda yang terkait harus berfungsi.
+
+**Hasil:** [ISI. Cek dan tulis: filter jenjang berjalan; modal fasilitas terbuka dan tertutup; semua menu navbar terbuka tanpa error; `route:list` publik; `npm run build`.]
+
+**Kendala dan solusi:** [ISI]
+
+---
+
+## 9. B3c. Kontak, halaman error, dan perapian
+
+**Model:** [ISI]
+
+**Prompt (ringkas):** Mengerjakan hanya bagian B3c: halaman `/kontak` dari `site_settings` (tanpa form pesan), halaman 404 dan 500 berbahasa Indonesia, penanda menu aktif di navbar, judul dan meta description per halaman, pemeriksaan teks statis atau Lorem ipsum, `{!! !!}`, alt gambar, N+1, dan warna hardcode.
+
+**Hasil:** [ISI. Cek dan tulis: `/kontak` tampil; halaman 404 berbahasa Indonesia; menu aktif tertandai; hasil `npm run build`.]
+
+**Kendala dan solusi:** [ISI. Bila kuota model gratis sempat habis (pesan `Free usage exceeded ... retrying in ...`), tulis di sini model apa yang kamu ganti dan bagaimana kamu melanjutkan, misalnya dengan `git status` dan sesi baru `/new`.]
+
+---
+
+## 10. C1. Paket, role, permission, dan seeder
+
+**Model:** [ISI]
+
+**Prompt (ringkas):** Mengerjakan hanya bagian C1. Memasang `spatie/laravel-permission` (publish migration, migrate; berhenti dan lapor bila versi belum mendukung Laravel 13). Sistem login Breeze dipertahankan dan tidak dipasang ulang. Menambah trait `HasRoles` pada User dan kolom `is_active`. Membuat role `super_admin`, `admin_konten`, `editor`, dan permission berpola `modul.aksi` (lihat, tambah, ubah, hapus, serta terbitkan untuk berita dan pengumuman) untuk semua modul. Membuat `RolePermissionSeeder` (idempotent, dipanggil dari `DatabaseSeeder`) dan akun contoh `superadmin@contoh.test`, `admin@contoh.test`, `editor@contoh.test`, serta peringatan ganti kata sandi di README. Menampilkan matriks role terhadap permission.
+
+**Hasil:** [ISI. Cek dan tulis: `composer require` berhasil atau tidak; `php artisan migrate:fresh --seed` tanpa error; di `php artisan tinker`, `getAllPermissions()` milik editor tidak memuat `berita.hapus` dan `berita.terbitkan`; tempel ringkasan matriks role terhadap permission dari agen.]
+
+**Kendala dan solusi:** [ISI. Contoh yang mungkin terjadi: versi Spatie belum cocok dengan Laravel 13; cache permission lama (solusi: `php artisan permission:cache-reset`).]
+
+---
+
+## 11. C2. Layout admin, proteksi route, dan dashboard
+
+**Model:** [ISI]
+
+**Prompt (ringkas):** Mengerjakan hanya bagian C2. Grup route `/admin` (nama `admin.*`) dengan middleware `auth` dan pengecekan role; user tanpa role atau `is_active = false` ditolak. Layout admin Blade/Tailwind dengan sidebar dan topbar (drawer Alpine.js di ponsel), item sidebar memakai `@can`. Dashboard berisi jumlah berita, pengumuman, prodi, fasilitas, dan 5 berita terbaru (editor hanya melihat miliknya). Halaman 403 berbahasa Indonesia. Route placeholder untuk setiap menu, dilindungi permission `modul.lihat`.
+
+**Hasil:** [ISI. Isi tabel uji berikut dengan hasil nyata (Ya/Tidak dan catatan):]
+
+| Login sebagai   | Yang diuji                                        | Hasil |
+| --------------- | ------------------------------------------------- | ----- |
+| Guest           | `/admin` dialihkan ke login                       | [ISI] |
+| User tanpa role | Ditolak di `/admin`                               | [ISI] |
+| editor          | Sidebar hanya Berita dan Pengumuman; pengguna 403 | [ISI] |
+| admin_konten    | Menu konten ada; pengguna dan pengaturan 403      | [ISI] |
+| super_admin     | Semua menu terbuka                                | [ISI] |
+
+**Kendala dan solusi:** [ISI]
+
+---
+
+## 12. C3. Manajemen pengguna dan feature test RBAC
+
+**Model:** [ISI]
+
+**Prompt (ringkas):** Mengerjakan hanya bagian C3. Modul Pengguna khusus `super_admin` di `/admin/pengguna`: tabel dengan pencarian `whereLike` dan paginasi, tambah, ubah, hapus dengan konfirmasi, tetapkan role, aktif/nonaktif, memakai resource controller, FormRequest, dan Policy. Super admin tidak boleh menghapus atau menonaktifkan dirinya sendiri dan tidak boleh menghapus `super_admin` terakhir. Tanpa registrasi publik. Memeriksa pembatasan percobaan login bawaan Breeze (tidak diduplikasi). Menulis feature test: guest dan user tanpa role ditolak, user nonaktif tidak bisa masuk, editor 403 di pengguna, admin_konten 403 di pengguna dan pengaturan, super_admin bisa membuka semua menu, super_admin tidak bisa menghapus dirinya sendiri.
+
+**Hasil:** [ISI. Tulis hasil `php artisan test` (jumlah test dan lulus atau gagal); hasil uji manual membuat user baru, menonaktifkannya, lalu mencoba login; apakah `/register` memang tidak ada.]
+
+**Kendala dan solusi:** [ISI]
+
+---
+
+## 13. D1. CRUD Berita dan Pengumuman
+
+**Model:**
+
+**Prompt (ringkas):**
+
+**Hasil:**
+
+**Kendala dan solusi:**
+
+---
+
+## 14. D2. CRUD modul lainnya
+
+**Model:**
+
+**Prompt (ringkas):**
+
+**Hasil:**
+
+**Kendala dan solusi:**
+
+---
+
+## 15. E. Pengujian dan perapian
+
+**Model:**
+
+**Prompt (ringkas):**
+
+**Hasil:**
+
+**Kendala dan solusi:**
+
+---
+
+## 16. Modul tambahan mandiri
 
 **Model:**
 
