@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Banner beasiswa prestasi">
+  <defs>
+    <linearGradient id="hero3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#232B4D"/>
+      <stop offset="0.55" stop-color="#B01E22"/>
+      <stop offset="1" stop-color="#6E1013"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#hero3)"/>
+  <circle cx="1240" cy="260" r="280" fill="#F5D98B" opacity="0.16"/>
+  <circle cx="1430" cy="780" r="220" fill="#FFFFFF" opacity="0.07"/>
+  <g fill="#FFFFFF" font-family="Arial, sans-serif">
+    <text x="140" y="400" font-size="34" letter-spacing="6" fill="#F5D98B">PROGRAM BEASISWA</text>
+    <text x="140" y="490" font-size="76" font-weight="700">Raih Prestasi,</text>
+    <text x="140" y="570" font-size="76" font-weight="700">Wujudkan Mimpi</text>
+    <text x="140" y="640" font-size="30" fill="#FFEDEB">Banner Utama 3 - Institut Karya Bangsa</text>
+  </g>
+  <rect x="140" y="690" width="280" height="64" rx="12" fill="#F5D98B"/>
+  <text x="280" y="731" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#232B4D">Lihat Beasiswa</text>
+</svg>

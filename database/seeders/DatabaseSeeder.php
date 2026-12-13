@@ -15,11 +15,25 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::query()->firstOrCreate(
+            ['email' => 'admin@ikb.ac.id'],
+            [
+                'name' => 'Administrator Situs',
+                'password' => 'password',
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            SiteSettingSeeder::class,
+            HeroSlideSeeder::class,
+            LeaderMessageSeeder::class,
+            NewsSeeder::class,
+            AnnouncementSeeder::class,
+            VisionMissionSeeder::class,
+            StudyProgramSeeder::class,
+            FacilitySeeder::class,
+            TestimonialSeeder::class,
+            SystemLinkSeeder::class,
         ]);
     }
 }

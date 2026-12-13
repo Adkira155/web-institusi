@@ -1,7 +1,7 @@
 # PROMPT-LOG
 
-**Nama:** [Adinda Ridha Salsabila]
-**NIM:** [C030325002]
+**Nama:** Adinda Ridha Salsabila
+**NIM:** C030325002
 **Proyek:** Website Profil Institusi (Laravel + MySQL + OpenCode + 9Router)
 
 ## Ringkasan Tahap
@@ -10,7 +10,7 @@
 | --- | ------------------------------------- | ------------------- | ------- |
 | 1   | Setup 9Router dan OpenCode            | DeepSeek Flash Free | Selesai |
 | 2   | A. Audit proyek (Plan)                | Hy4 flash Free      | Selesai |
-| 3   | 0. Login Breeze                       |                     | Belum   |
+| 3   | 0. Login Breeze                       | DeepSeek Flash Free | Selesai |
 | 4   | A2. Database dan seeder               |                     | Belum   |
 | 5   | B1. Layout, navbar, footer, hero      |                     | Belum   |
 | 6   | B2. Seksi beranda                     |                     | Belum   |
@@ -56,13 +56,16 @@
 
 ## 3. 0. Login Breeze
 
-**Model:**
+**Model:** DeepSeek Flash Free
 
-**Prompt (ringkas):**
+**Prompt (ringkas):** Memasang Laravel Breeze (stack Blade) untuk login, logout, dan reset password. Tanpa registrasi publik. Tailwind dan Alpine dipertahankan, `.env` tidak diubah.
 
-**Hasil:**
+**Hasil:** Berhasil. Halaman `/login` tampil rapi dengan Tailwind dan teks berbahasa Indonesia (Email, Kata Sandi, Ingat saya, Lupa kata sandi, Masuk). Tidak ada tautan Register di halaman login.
 
 **Kendala dan solusi:**
+
+1. Sebelum tahap ini, `php artisan route:list` hanya menampilkan 4 route dan tidak ada route `login`, sehingga login perlu dipasang. Solusi: menjalankan prompt Breeze di OpenCode mode Build.
+2. Perintah `git commit` sebelum tahap ini menampilkan "nothing to commit, working tree clean". Ini bukan error: semua perubahan sebelumnya sudah ter-commit.
 
 ---
 

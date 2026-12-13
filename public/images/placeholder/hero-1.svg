@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Banner utama kampus">
+  <defs>
+    <linearGradient id="hero1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2456A0"/>
+      <stop offset="0.55" stop-color="#232B4D"/>
+      <stop offset="1" stop-color="#1F2433"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#hero1)"/>
+  <circle cx="1280" cy="180" r="260" fill="#F5D98B" opacity="0.14"/>
+  <circle cx="1410" cy="720" r="340" fill="#FFFFFF" opacity="0.06"/>
+  <circle cx="220" cy="760" r="180" fill="#F5D98B" opacity="0.08"/>
+  <g fill="#FFFFFF" opacity="0.9" font-family="Arial, sans-serif">
+    <text x="140" y="420" font-size="34" letter-spacing="6" fill="#F5D98B">SELAMAT DATANG</text>
+    <text x="140" y="500" font-size="72" font-weight="700">Kampus Masa Depan</text>
+    <text x="140" y="560" font-size="72" font-weight="700">Generasi Unggul</text>
+    <text x="140" y="630" font-size="30" fill="#BDC4EF">Banner Utama 1 - Institut Karya Bangsa</text>
+  </g>
+  <rect x="140" y="680" width="280" height="64" rx="12" fill="#F5D98B"/>
+  <text x="280" y="721" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#232B4D">Daftar PMB</text>
+</svg>

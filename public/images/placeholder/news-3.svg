@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sampul berita tiga">
+  <defs>
+    <linearGradient id="news3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5A2A6E"/>
+      <stop offset="1" stop-color="#2C1238"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#news3)"/>
+  <circle cx="640" cy="380" r="200" fill="#F5D98B" opacity="0.1"/>
+  <g fill="#FFFFFF" opacity="0.14">
+    <rect x="520" y="120" width="200" height="26" rx="13"/>
+    <rect x="520" y="170" width="160" height="26" rx="13"/>
+    <rect x="520" y="220" width="180" height="26" rx="13"/>
+  </g>
+  <text x="60" y="140" font-family="Arial, sans-serif" font-size="22" letter-spacing="4" fill="#E8CCF0">PENGUMUMAN AKADEMIK</text>
+  <text x="60" y="196" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#FFFFFF">Sampul Berita</text>
+  <text x="60" y="440" font-family="Arial, sans-serif" font-size="22" fill="#E8CCF0">Institut Karya Bangsa</text>
+</svg>
