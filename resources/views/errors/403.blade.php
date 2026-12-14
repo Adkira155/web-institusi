@@ -14,8 +14,14 @@
                     sebelumnya atau hubungi administrator bila Anda merasa seharusnya memiliki akses.
                 </p>
 
+                @php
+                    $bisaKeDasbor = auth()->check()
+                        && auth()->user()->is_active
+                        && auth()->user()->hasAnyRole(['super_admin', 'admin_konten', 'editor']);
+                @endphp
+
                 <a
-                    href="{{ auth()->check() ? route('admin.dashboard') : route('home') }}"
+                    href="{{ $bisaKeDasbor ? route('admin.dashboard') : route('home') }}"
                     class="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">

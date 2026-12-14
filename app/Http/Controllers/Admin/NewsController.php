@@ -83,7 +83,7 @@ class NewsController extends Controller
             try {
                 $payload['cover_image'] = $request->file('cover_image')->store(
                     'news',
-                    config('filesystems.default')
+                    'public'
                 );
             } catch (Throwable $exception) {
                 return back()
@@ -122,7 +122,7 @@ class NewsController extends Controller
             try {
                 $newCover = $request->file('cover_image')->store(
                     'news',
-                    config('filesystems.default')
+                    'public'
                 );
             } catch (Throwable $exception) {
                 return back()
@@ -221,6 +221,6 @@ class NewsController extends Controller
             return;
         }
 
-        Storage::disk(config('filesystems.default'))->delete($path);
+        Storage::disk('public')->delete($path);
     }
 }

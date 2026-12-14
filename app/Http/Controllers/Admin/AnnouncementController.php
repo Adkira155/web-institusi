@@ -85,7 +85,7 @@ class AnnouncementController extends Controller
             try {
                 $payload['attachment'] = $request->file('attachment')->store(
                     'announcements',
-                    config('filesystems.default')
+                    'public'
                 );
             } catch (Throwable $exception) {
                 return back()
@@ -124,7 +124,7 @@ class AnnouncementController extends Controller
             try {
                 $newAttachment = $request->file('attachment')->store(
                     'announcements',
-                    config('filesystems.default')
+                    'public'
                 );
             } catch (Throwable $exception) {
                 return back()
@@ -225,6 +225,6 @@ class AnnouncementController extends Controller
             return;
         }
 
-        Storage::disk(config('filesystems.default'))->delete($path);
+        Storage::disk('public')->delete($path);
     }
 }

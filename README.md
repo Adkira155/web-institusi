@@ -1,62 +1,154 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Website Profil Institusi
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi profil institusi berbasis Laravel 13, Blade, Tailwind CSS, Alpine.js, dan MySQL. Halaman publik menampilkan beranda, profil, program studi, fasilitas, berita, pengumuman, dan kontak. Panel admin dilindungi autentikasi serta role `super_admin`, `admin_konten`, dan `editor`.
 
-## Peringatan Keamanan
+## Prasyarat
 
-Seeder membuat akun contoh `superadmin@contoh.test`, `admin@contoh.test`, dan `editor@contoh.test` (serta akun administrator lama `admin@ikb.ac.id`) dengan kata sandi awal `password`. **Kata sandi tersebut wajib diganti sebelum dipakai di lingkungan produksi**, dan akun contoh yang tidak diperlukan harus dinonaktifkan atau dihapus.
+- PHP 8.3 atau lebih baru
+- Composer
+- Node.js dan npm
+- MySQL 8
+- Ekstensi PHP `pdo_mysql`
+- Ekstensi PHP `pdo_sqlite` untuk menjalankan pengujian
 
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Instalasi
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Salin berkas contoh lingkungan:
 
-## Contributing
+```powershell
+copy .env.example .env
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Linux/macOS:
 
-## Code of Conduct
+```bash
+cp .env.example .env
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Buat application key:
 
-## Security Vulnerabilities
+```bash
+php artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Konfigurasi `.env`
 
-## License
+Sesuaikan nilai berikut pada `.env`:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```dotenv
+APP_NAME="Website Profil Institusi"
+APP_ENV=local
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=web_institusi
+DB_USERNAME=root
+DB_PASSWORD=
+
+FILESYSTEM_DISK=public
+```
+
+Buat database MySQL `web_institusi`, lalu jalankan migrasi dan seeder:
+
+```bash
+php artisan migrate --seed
+```
+
+Untuk mengulang seluruh data dari awal:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+Perintah `migrate:fresh` akan menghapus seluruh tabel dan data pada database yang aktif. Jangan jalankan perintah ini di produksi.
+
+Buat tautan penyimpanan publik agar gambar dan lampiran dapat diakses:
+
+```bash
+php artisan storage:link
+```
+
+Pasang dependensi frontend dan bangun aset:
+
+```bash
+npm install
+npm run build
+```
+
+## Menjalankan Aplikasi
+
+Jalankan server Laravel:
+
+```bash
+php artisan serve
+```
+
+Di terminal terpisah, untuk mode pengembangan aset:
+
+```bash
+npm run dev
+```
+
+Alternatif, jalankan seluruh proses pengembangan sekaligus:
+
+```bash
+composer run dev
+```
+
+Buka `http://localhost:8000`. Halaman login admin berada di `http://localhost:8000/login`.
+
+## Akun Contoh
+
+Akun berikut dibuat oleh `DatabaseSeeder` dan `RolePermissionSeeder`:
+
+| Role | Email | Kata sandi awal | Akses |
+| --- | --- | --- | --- |
+| `super_admin` | `superadmin@contoh.test` | `password` | Seluruh modul admin |
+| `admin_konten` | `admin@contoh.test` | `password` | Konten, sambutan; tanpa pengguna dan pengaturan |
+| `editor` | `editor@contoh.test` | `password` | Berita dan pengumuman miliknya, selalu draft |
+| `super_admin` | `admin@ikb.ac.id` | `password` | Akun administrator lama |
+
+> **Peringatan keamanan:** semua akun contoh memakai kata sandi awal `password`. Wajib mengganti kata sandi tersebut sebelum aplikasi dipakai di lingkungan produksi. Nonaktifkan atau hapus akun contoh yang tidak diperlukan.
+
+## Pengujian
+
+Pengujian memakai SQLite in-memory yang dikunci melalui `phpunit.xml`. Pastikan ekstensi `pdo_sqlite` aktif:
+
+```bash
+php -m | findstr pdo_sqlite
+```
+
+Bersihkan cache konfigurasi lalu jalankan pengujian:
+
+```bash
+php artisan config:clear
+php artisan test
+```
+
+`php artisan test` menggunakan `DB_CONNECTION=sqlite` dan `DB_DATABASE=:memory:` sehingga tidak menyentuh database MySQL `web_institusi`.
+
+Pemeriksaan route admin:
+
+```bash
+php artisan route:list --path=admin
+```
+
+Build aset produksi:
+
+```bash
+npm run build
+```
+
+## Catatan Produksi
+
+- Atur `APP_ENV=production` dan `APP_DEBUG=false`.
+- Ganti seluruh kata sandi akun contoh dan hapus akun yang tidak dipakai.
+- Jalankan `php artisan storage:link` setelah deploy.
+- Gunakan HTTPS dan lindungi berkas `.env`.
+- Cadangkan database secara berkala sebelum menjalankan migrasi.

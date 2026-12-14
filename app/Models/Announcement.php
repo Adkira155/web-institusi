@@ -57,6 +57,6 @@ class Announcement extends Model
             return asset($this->attachment);
         }
 
-        return Storage::disk(config('filesystems.default'))->url($this->attachment);
+        return Storage::disk('public')->url($this->attachment);
     }
 }

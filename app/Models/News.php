@@ -63,6 +63,6 @@ class News extends Model
             return asset($this->cover_image);
         }
 
-        return Storage::disk(config('filesystems.default'))->url($this->cover_image);
+        return Storage::disk('public')->url($this->cover_image);
     }
 }

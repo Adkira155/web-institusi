@@ -41,8 +41,8 @@ class UserManagementTest extends TestCase
 
         $this->actingAs($user)
             ->get(route('admin.pengguna.index'))
-            ->assertRedirect(route('home'))
-            ->assertSessionHas('error', 'Akun Anda tidak memiliki akses ke area admin.');
+            ->assertForbidden()
+            ->assertSee('Akses Ditolak');
     }
 
     public function test_admin_konten_dan_editor_tidak_bisa_mengakses_manajemen_pengguna(): void

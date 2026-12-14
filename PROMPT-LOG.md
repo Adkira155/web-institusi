@@ -249,13 +249,17 @@
 
 ## 17. E. Pengujian dan perapian
 
-**Model:** [ISI]
+**Model:** Kiro Claude Sonnet 4.5 (melalui 9Router)
 
-**Prompt (ringkas):** [ISI]
+**Prompt (ringkas):** Mengerjakan hanya tahap E: mengunci isolasi database pengujian SQLite in-memory (`:memory:`) dengan `force="true"` di `phpunit.xml`, melengkapi feature test PHPUnit (halaman publik, login admin, pembatasan guest/user tanpa role/user nonaktif 403, serta matriks hak akses `editor`, `admin_konten`, dan `super_admin`), audit keamanan dasar (`Fillable`, validasi upload disk `public`, escaping Blade, CSRF), pengecekan eager loading, halaman error 403/404 berbahasa Indonesia, serta pembaruan `README.md`.
 
-**Hasil:** [ISI]
+**Hasil:** Perintah `php artisan config:clear`, `php artisan test`, `php artisan route:list --path=admin`, `npm run build`, dan `php artisan migrate:fresh --seed` berjalan tanpa error. [ISI: tulis jumlah total test dan assertion yang lulus dari `php artisan test` (lihat di akhir output test), serta hasil verifikasi manual halaman error 404/403 dan pembacaan `README.md`.]
 
-**Kendala dan solusi:** [ISI]
+**Kendala dan solusi:**
+
+1. Berkas `prompts-baru/prompt-E.md` tidak ditemukan sehingga agen menyusun rencana berdasarkan 6 poin persyaratan tahap E pada prompt.
+2. Pada audit tahap E ditemukan bahwa modul Berita dan Pengumuman sebelumnya masih menyimpan unggahan ke disk default (`local`) serta view CRUD admin Pengumuman belum lengkap. Solusi: menyeragamkan penyimpanan dan URL berkas Berita dan Pengumuman ke disk `public`, melengkapi view `admin/announcements`, dan menyesuaikan pengujian dengan `Storage::fake('public')`.
+3. Perilaku akses `/admin` untuk user tanpa role dan user nonaktif sebelumnya masih mengarahkan ke beranda/login; diubah di `EnsureUserCanAccessAdmin` agar mengembalikan status `403 Forbidden` sesuai ketentuan modul.
 
 ---
 

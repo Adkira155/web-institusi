@@ -75,13 +75,13 @@ class NewsManagementTest extends TestCase
 
         $this->actingAs($user)
             ->get(route('admin.berita.index'))
-            ->assertRedirect(route('home'))
-            ->assertSessionHas('error', 'Akun Anda tidak memiliki akses ke area admin.');
+            ->assertForbidden()
+            ->assertSee('Akses Ditolak');
     }
 
     public function test_super_admin_dan_admin_konten_bisa_tambah_ubah_dan_hapus_berita(): void
     {
-        Storage::fake(config('filesystems.default'));
+        Storage::fake('public');
 
         foreach ([$this->superAdmin, $this->adminKonten] as $actor) {
             $this->actingAs($actor);
@@ -115,7 +115,7 @@ class NewsManagementTest extends TestCase
             $this->assertSame('published', $news->status);
             $this->assertNotNull($news->published_at);
             $this->assertNotNull($news->cover_image);
-            Storage::disk(config('filesystems.default'))->assertExists($news->cover_image);
+            Storage::disk('public')->assertExists($news->cover_image);
 
             $oldCoverPath = $news->cover_image;
 
@@ -144,8 +144,8 @@ class NewsManagementTest extends TestCase
             $this->assertSame('berita-kampus-diperbarui', $news->slug);
             $this->assertSame('draft', $news->status);
             $this->assertNull($news->published_at);
-            Storage::disk(config('filesystems.default'))->assertMissing($oldCoverPath);
-            Storage::disk(config('filesystems.default'))->assertExists($news->cover_image);
+            Storage::disk('public')->assertMissing($oldCoverPath);
+            Storage::disk('public')->assertExists($news->cover_image);
 
             $coverToDelete = $news->cover_image;
 
@@ -155,7 +155,7 @@ class NewsManagementTest extends TestCase
                 ->assertSessionHas('success', 'Berita berhasil dihapus.');
 
             $this->assertDatabaseMissing('news', ['id' => $news->id]);
-            Storage::disk(config('filesystems.default'))->assertMissing($coverToDelete);
+            Storage::disk('public')->assertMissing($coverToDelete);
         }
     }
 
