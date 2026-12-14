@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Agenda;
 use App\Models\Announcement;
 use App\Models\Facility;
 use App\Models\HeroSlide;
@@ -51,6 +52,14 @@ class HomeController extends Controller
             ->take(5)
             ->get();
 
+        $upcomingAgendas = Agenda::query()
+            ->active()
+            ->upcoming()
+            ->orderBy('event_date')
+            ->orderBy('id')
+            ->take(4)
+            ->get();
+
         $vision = VisionMission::query()
             ->where('type', 'visi')
             ->orderBy('sort_order')
@@ -83,6 +92,7 @@ class HomeController extends Controller
             'leaderMessage' => $leaderMessage,
             'latestNews' => $latestNews,
             'announcements' => $announcements,
+            'upcomingAgendas' => $upcomingAgendas,
             'vision' => $vision,
             'missions' => $missions,
             'studyPrograms' => $studyPrograms,

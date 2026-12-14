@@ -110,8 +110,29 @@
         </section>
     @endif
 
+    @if ($upcomingAgendas->isNotEmpty())
+        <section id="agenda" class="bg-warm-gray py-16 lg:py-20" aria-labelledby="judul-agenda">
+            <div class="container-page">
+                <x-public.section-heading
+                    id="judul-agenda"
+                    eyebrow="Jadwal Kampus"
+                    title="Agenda Mendatang"
+                    description="Ikuti seminar, workshop, dan kegiatan kampus yang akan datang."
+                    action-label="Lihat Semua Agenda"
+                    :action-url="route('agendas.index')"
+                />
+
+                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach ($upcomingAgendas as $agenda)
+                        <x-public.agenda-card :agenda="$agenda" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     @if ($vision || $missions->isNotEmpty())
-        <section id="visi-misi" class="bg-warm-gray py-16 lg:py-20" aria-labelledby="judul-visi-misi">
+        <section id="visi-misi" class="bg-surface py-16 lg:py-20" aria-labelledby="judul-visi-misi">
             <div class="container-page">
                 <x-public.section-heading
                     id="judul-visi-misi"
@@ -172,7 +193,7 @@
     @endif
 
     @if ($studyPrograms->isNotEmpty())
-        <section id="program-studi" class="bg-surface py-16 lg:py-20" aria-labelledby="judul-program-studi">
+        <section id="program-studi" class="bg-warm-gray py-16 lg:py-20" aria-labelledby="judul-program-studi">
             <div class="container-page">
                 <x-public.section-heading
                     id="judul-program-studi"
@@ -193,7 +214,7 @@
     @endif
 
     @if ($facilities->isNotEmpty())
-        <section id="fasilitas" class="bg-warm-gray py-16 lg:py-20" aria-labelledby="judul-fasilitas">
+        <section id="fasilitas" class="bg-surface py-16 lg:py-20" aria-labelledby="judul-fasilitas">
             <div class="container-page">
                 <x-public.section-heading
                     id="judul-fasilitas"
@@ -214,7 +235,7 @@
     @endif
 
     @if ($testimonials->isNotEmpty())
-        <section id="testimoni" class="bg-surface py-16 lg:py-20" aria-labelledby="judul-testimoni">
+        <section id="testimoni" class="bg-warm-gray py-16 lg:py-20" aria-labelledby="judul-testimoni">
             <div class="container-page">
                 <x-public.section-heading
                     id="judul-testimoni"

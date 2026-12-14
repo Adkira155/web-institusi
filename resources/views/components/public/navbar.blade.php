@@ -7,6 +7,7 @@
         ['label' => 'Program Studi', 'url' => route('study-programs.index'), 'active' => request()->is('program-studi*')],
         ['label' => 'Berita', 'url' => route('news.index'), 'active' => request()->is('berita*')],
         ['label' => 'Pengumuman', 'url' => route('announcements.index'), 'active' => request()->is('pengumuman*')],
+        ['label' => 'Agenda', 'url' => route('agendas.index'), 'active' => request()->is('agenda*')],
         ['label' => 'Fasilitas', 'url' => route('facilities.index'), 'active' => request()->is('fasilitas*')],
         ['label' => 'Kontak', 'url' => route('contact.index'), 'active' => request()->is('kontak*')],
     ];

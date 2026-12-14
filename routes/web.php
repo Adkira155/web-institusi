@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AgendaController as AdminAgendaController;
 use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\VisionMissionController as AdminVisionMissionController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Public\AgendaController;
 use App\Http\Controllers\Public\AnnouncementController;
 use App\Http\Controllers\Public\ContactController;
 use App\Http\Controllers\Public\FacilityController;
@@ -36,6 +38,9 @@ Route::get('/berita/{slug}', [NewsController::class, 'show'])->name('news.show')
 Route::get('/pengumuman', [AnnouncementController::class, 'index'])->name('announcements.index');
 Route::get('/pengumuman/{slug}', [AnnouncementController::class, 'show'])->name('announcements.show');
 
+Route::get('/agenda', [AgendaController::class, 'index'])->name('agendas.index');
+Route::get('/agenda/{slug}', [AgendaController::class, 'show'])->name('agendas.show');
+
 Route::get('/fasilitas', [FacilityController::class, 'index'])->name('facilities.index');
 
 Route::get('/kontak', [ContactController::class, 'index'])->name('contact.index');
@@ -55,6 +60,16 @@ Route::prefix('admin')
         Route::resource('pengumuman', AdminAnnouncementController::class)
             ->except(['show'])
             ->parameters(['pengumuman' => 'announcement']);
+
+        // Agenda Kegiatan
+        Route::middleware('can:agenda.lihat')->group(function () {
+            Route::resource('agenda', AdminAgendaController::class)
+                ->except(['show'])
+                ->parameters(['agenda' => 'agenda']);
+            Route::patch('agenda/{agenda}/toggle-active', [AdminAgendaController::class, 'toggleActive'])
+                ->middleware('can:agenda.ubah')
+                ->name('agenda.toggle-active');
+        });
 
         // Hero Slider
         Route::middleware('can:hero.lihat')->group(function () {

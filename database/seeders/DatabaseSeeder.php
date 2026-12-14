@@ -34,6 +34,7 @@ class DatabaseSeeder extends Seeder
             LeaderMessageSeeder::class,
             NewsSeeder::class,
             AnnouncementSeeder::class,
+            AgendaSeeder::class,
             VisionMissionSeeder::class,
             StudyProgramSeeder::class,
             FacilitySeeder::class,

@@ -13,6 +13,7 @@ class RolePermissionSeeder extends Seeder
     private const CONTENT_MODULES = [
         'berita',
         'pengumuman',
+        'agenda',
         'hero',
         'sambutan',
         'visimisi',

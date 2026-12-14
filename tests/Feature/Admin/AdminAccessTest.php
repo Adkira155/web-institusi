@@ -131,6 +131,7 @@ class AdminAccessTest extends TestCase
     public function test_editor_mendapat_403_di_modul_lain(): void
     {
         $routes = [
+            'admin.agenda.index',
             'admin.hero.index',
             'admin.fasilitas.index',
             'admin.testimoni.index',
@@ -167,6 +168,7 @@ class AdminAccessTest extends TestCase
             'admin.dashboard',
             'admin.berita.index',
             'admin.pengumuman.index',
+            'admin.agenda.index',
             'admin.hero.index',
             'admin.fasilitas.index',
             'admin.testimoni.index',

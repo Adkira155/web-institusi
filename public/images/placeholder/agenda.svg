@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ilustrasi agenda kegiatan kampus">
+  <defs>
+    <linearGradient id="agendaBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7A2E3B"/>
+      <stop offset="1" stop-color="#3A1520"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#agendaBg)"/>
+  <circle cx="660" cy="110" r="150" fill="#F5D98B" opacity="0.14"/>
+  <g fill="#FFFFFF" opacity="0.14">
+    <rect x="250" y="150" width="300" height="250" rx="18"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.6">
+    <rect x="250" y="150" width="300" height="250" rx="18"/>
+    <path d="M250 225h300"/>
+    <path d="M315 120v60M485 120v60"/>
+    <path d="M305 290h55M305 345h120M440 290h55"/>
+  </g>
+  <circle cx="590" cy="150" r="14" fill="#F5D98B" opacity="0.85"/>
+</svg>

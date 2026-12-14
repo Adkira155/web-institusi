@@ -27,6 +27,7 @@ class PublicPagesTest extends TestCase
             'facilities.index',
             'news.index',
             'announcements.index',
+            'agendas.index',
             'contact.index',
         ];
 
