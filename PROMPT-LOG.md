@@ -265,10 +265,10 @@
 
 ## 18. Modul tambahan mandiri
 
-**Model:** [ISI]
+**Model:** [ISI: misalnya DeepSeek V4.1 Flash Free / Kiro Claude Sonnet 4.5 melalui 9Router]
 
-**Prompt (ringkas):** [ISI]
+**Prompt (ringkas):** Membuat modul tambahan mandiri berupa fitur **Agenda Kegiatan** (`agendas`) lengkap dari sisi admin maupun publik tanpa menyentuh kode yang sudah stabil. Mencakup migration, model Eloquent (`Fillable`, cast tanggal, `imageUrl()`), seeder data contoh agenda kampus, pengaturan hak akses RBAC (`agenda.lihat`, `agenda.tambah`, `agenda.ubah`, `agenda.hapus` untuk `super_admin` dan `admin_konten`, serta `AgendaPolicy`), CRUD admin `/admin/agenda` dengan unggah poster ke disk `public` (maks 2 MB), pencarian, filter status, toggle aktif/nonaktif langsung dari tabel, tampilan ringkasan agenda terdekat di beranda serta halaman `/agenda` dan `/agenda/{slug}`, ditambah feature test PHPUnit.
 
-**Hasil:** [ISI]
+**Hasil:** Perintah `php artisan migrate:fresh --seed`, `php artisan route:list --path=agenda`, `php artisan config:clear`, `php artisan test`, dan `npm run build` berjalan sukses. [ISI: tulis jumlah total test dan assertion yang lulus dari `php artisan test`, serta hasil uji manual di browser—tambah/ubah/toggle/hapus agenda sebagai `admin_konten`, tampil di beranda dan `/agenda`, serta akses role `editor` ditolak 403.]
 
-**Kendala dan solusi:** [ISI]
+**Kendala dan solusi:** [ISI: tulis kendala yang dialami saat proses Plan/Build atau uji browser modul Agenda beserta solusinya, atau tulis tidak ada kendala jika berjalan lancar.]
