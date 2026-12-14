@@ -234,13 +234,16 @@
 
 ## 16. D2c. Sambutan Pimpinan dan Pengaturan Situs
 
-**Model:** [ISI]
+**Model:** Kiro Claude Sonnet 4.5 (melalui 9Router)
 
-**Prompt (ringkas):** [ISI]
+**Prompt (ringkas):** Mengerjakan hanya tahap D2c: membuat form edit tunggal untuk modul Sambutan Pimpinan (`/admin/sambutan`, unggah foto maks 2 MB dengan hapus foto lama dan memastikan hanya satu data aktif) serta Pengaturan Situs (`/admin/pengaturan`, khusus `super_admin`, meliputi identitas institusi, logo maks 2 MB, kontak, media sosial, teks footer, serta pengaturan warna utama `primary_color` dan aksen `accent_color` yang langsung disuntikkan ke variabel CSS tema pada `layouts/public.blade.php`).
 
-**Hasil:** [ISI]
+**Hasil:** Perintah `php artisan migrate:fresh --seed` berhasil, `php artisan route:list --path=admin` menampilkan 71 route termasuk `admin.sambutan.edit/update` dan `admin.pengaturan.edit/update`, `npm run build` selesai tanpa error, serta `php artisan test` lulus 54 test (289 assertion). [ISI: tulis hasil pengujianmu di browser—mengubah sambutan & foto pimpinan lalu cek tampil di beranda, login sebagai `super_admin` untuk mengubah logo dan warna tema lalu cek perubahan langsung di landing page, serta memastikan `admin_konten` dan `editor` ditolak 403 saat membuka `/admin/pengaturan`.]
 
-**Kendala dan solusi:** [ISI]
+**Kendala dan solusi:**
+
+1. Sebelum Build pada mode Plan, rencana awal masih menggunakan nama route placeholder lama (`admin.sambutan.index` dan `admin.pengaturan.index`) dan belum menerapkan `primary_color` serta `accent_color` ke variabel CSS layout publik. Solusi: meminta agen menyesuaikan rute sidebar ke `.edit`, memastikan atribut mass assignment (`Fillable`) dan helper `logoUrl()`/`photoUrl()` memakai disk `public`, serta menyuntikkan variabel CSS `--color-primary` dan `--color-gold` di `layouts/public.blade.php` sebelum Build dijalankan.
+2. [ISI: tambah kendala lain jika muncul saat uji browser, atau hapus poin 2 ini jika tidak ada kendala lainnya.]
 
 ---
 

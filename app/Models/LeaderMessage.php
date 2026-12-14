@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
     'name',
@@ -37,6 +38,11 @@ class LeaderMessage extends Model
 
         if (str_starts_with($this->photo, 'http://') || str_starts_with($this->photo, 'https://')) {
             return $this->photo;
+        }
+
+        // Jika path storage, gunakan Storage::url()
+        if (! str_starts_with($this->photo, 'images/')) {
+            return Storage::disk('public')->url($this->photo);
         }
 
         return asset($this->photo);

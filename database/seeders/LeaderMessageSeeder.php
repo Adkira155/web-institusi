@@ -25,14 +25,14 @@ class LeaderMessageSeeder extends Seeder
                 'position' => 'Wakil Rektor Bidang Akademik',
                 'photo' => 'images/placeholder/leader.svg',
                 'content' => 'Kami terus mendorong inovasi pembelajaran yang berpusat pada mahasiswa. Dukungan dosen berpengalaman, laboratorium modern, serta program merdeka belajar menjadi bagian dari upaya kami memastikan setiap mahasiswa tumbuh sesuai potensinya.',
-                'is_active' => true,
+                'is_active' => false,
             ],
             [
                 'name' => 'Dr. Budi Santosa, S.T., M.T.',
                 'position' => 'Wakil Rektor Bidang Kemahasiswaan dan Alumni',
                 'photo' => 'images/placeholder/leader.svg',
                 'content' => 'Mahasiswa adalah mitra utama kami dalam membangun budaya kampus yang kreatif dan inklusif. Berbagai organisasi, komunitas, dan kegiatan kewirausahaan kami fasilitasi agar lulusan tidak hanya unggul secara akademik, tetapi juga tangguh dan berdaya saing.',
-                'is_active' => true,
+                'is_active' => false,
             ],
         ];
 

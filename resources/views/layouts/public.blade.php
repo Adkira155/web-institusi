@@ -11,6 +11,26 @@
         @fonts
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+        @php
+            $primaryColor = $siteSetting?->primary_color;
+            $accentColor = $siteSetting?->accent_color;
+            $isValidHex = fn ($value) => is_string($value) && preg_match('/^#[0-9A-Fa-f]{6}$/', $value) === 1;
+        @endphp
+
+        @if (($primaryColor && $isValidHex($primaryColor)) || ($accentColor && $isValidHex($accentColor)))
+            <style>
+                :root {
+                    @if ($primaryColor && $isValidHex($primaryColor))
+                        --color-primary: {{ $primaryColor }};
+                    @endif
+                    @if ($accentColor && $isValidHex($accentColor))
+                        --color-gold: {{ $accentColor }};
+                        --color-gold-hover: color-mix(in srgb, {{ $accentColor }} 85%, #000);
+                    @endif
+                }
+            </style>
+        @endif
     </head>
     <body class="min-h-screen bg-surface font-sans text-ink antialiased">
         <div class="flex min-h-screen flex-col">

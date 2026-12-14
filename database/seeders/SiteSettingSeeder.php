@@ -27,6 +27,8 @@ class SiteSettingSeeder extends Seeder
                 'instagram' => 'https://instagram.com/institutkaryabangsa',
                 'youtube' => 'https://youtube.com/@institutkaryabangsa',
                 'footer_text' => 'Institut Karya Bangsa berkomitmen menyelenggarakan pendidikan tinggi yang bermutu, inklusif, dan berorientasi pada kebutuhan industri.',
+                'primary_color' => '#2456A0',
+                'accent_color' => '#F5D98B',
             ]
         );
     }

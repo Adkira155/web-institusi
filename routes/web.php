@@ -4,8 +4,10 @@ use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementContro
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
 use App\Http\Controllers\Admin\HeroSlideController as AdminHeroSlideController;
+use App\Http\Controllers\Admin\LeaderMessageController as AdminLeaderMessageController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Admin\PlaceholderController as AdminPlaceholderController;
+use App\Http\Controllers\Admin\SiteSettingController as AdminSiteSettingController;
 use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
 use App\Http\Controllers\Admin\SystemLinkController as AdminSystemLinkController;
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
@@ -130,10 +132,26 @@ Route::prefix('admin')
                 ->name('visimisi.update-order');
         });
 
+        // Sambutan Pimpinan (form tunggal)
+        Route::middleware('can:sambutan.lihat')->group(function () {
+            Route::get('sambutan', [AdminLeaderMessageController::class, 'edit'])
+                ->name('sambutan.edit');
+            Route::put('sambutan', [AdminLeaderMessageController::class, 'update'])
+                ->middleware('can:sambutan.ubah')
+                ->name('sambutan.update');
+        });
+
+        // Pengaturan Situs (khusus super_admin, form tunggal)
+        Route::middleware('can:pengaturan.lihat')->group(function () {
+            Route::get('pengaturan', [AdminSiteSettingController::class, 'edit'])
+                ->name('pengaturan.edit');
+            Route::put('pengaturan', [AdminSiteSettingController::class, 'update'])
+                ->middleware('can:pengaturan.ubah')
+                ->name('pengaturan.update');
+        });
+
         $modules = [
-            'sambutan' => 'Sambutan',
             'role' => 'Role',
-            'pengaturan' => 'Pengaturan',
         ];
 
         foreach ($modules as $slug => $label) {
